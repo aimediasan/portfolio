@@ -1,0 +1,22 @@
+---
+import { existsSync } from 'node:fs';
+interface Props { class?: string; eager?: boolean }
+const { class: cls = '', eager = false } = Astro.props;
+const coAnh = existsSync('public/anh/chan-dung.webp');
+---
+<figure class={`chan-dung ${cls}`}>
+  {coAnh ? (
+    <img src="/anh/chan-dung.webp" alt="Chân dung Phan Nguyễn Quốc Quyền" width="900" height="1100" loading={eager ? 'eager' : 'lazy'} />
+  ) : (
+    <div class="chan-dung__cho" role="img" aria-label="Phan Nguyễn Quốc Quyền">
+      <span>QQ</span>
+    </div>
+  )}
+</figure>
+
+<style>
+  .chan-dung { margin: 0; background: var(--accent); border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 5; position: relative; }
+  .chan-dung img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .chan-dung__cho { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }
+  .chan-dung__cho span { font-size: clamp(5rem, 14vw, 12rem); font-weight: 800; letter-spacing: -0.06em; line-height: 1; }
+</style>

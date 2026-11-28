@@ -2,310 +2,234 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
+import ChanDung from '../components/ChanDung.astro';
 
 const duAn = (await getCollection('du-an')).sort((a, b) => a.data.thu_tu - b.data.thu_tu);
+const noiBat = ['san-crm', 'san-care-academy-web', 'san-me-va-be', 'fanpage-san', 'video-youtube-tiktok']
+  .map((id) => duAn.find((d) => d.id === id)!)
+  .filter(Boolean);
 
-const dichVu = [
-  {
-    nhom: 'Marketing',
-    muc: [
-      { ten: 'SEO cho website', mo_ta: 'Từ khoá, nội dung chuẩn SEO, theo dõi thứ hạng', noi: 'SANTEK' },
-      { ten: 'Chạy quảng cáo', mo_ta: 'Lên chiến dịch, đọc số liệu, tối ưu ngân sách', noi: 'SANTEK' },
-      { ten: 'Kế hoạch mạng xã hội', mo_ta: 'Lịch đăng bài theo tuần, theo tháng', noi: 'SanPro' },
-    ],
-  },
-  {
-    nhom: 'Nội dung',
-    muc: [
-      { ten: 'Viết content', mo_ta: 'Bài đăng, bài web, kịch bản video', noi: 'SanPro' },
-      { ten: 'Edit video', mo_ta: 'Video ngắn cho TikTok, Reels, Shorts', noi: 'SanPro' },
-      { ten: 'Thiết kế bằng Canva', mo_ta: 'Ảnh bài đăng, banner, bộ mẫu dùng lại', noi: 'Cá Bướng' },
-    ],
-  },
-  {
-    nhom: 'Công nghệ',
-    muc: [
-      { ten: 'Web và app', mo_ta: 'Trang giới thiệu, web app nội bộ', noi: 'SANTEK' },
-      { ten: 'Tối ưu công việc bằng AI', mo_ta: 'Đưa AI vào quy trình để bớt việc lặp lại', noi: 'SANTEK' },
-      { ten: 'Bán hàng online', mo_ta: 'Dựng kênh bán, chăm khách, đơn hàng', noi: 'Cá Bướng' },
-    ],
-  },
+const soLieu = [
+  { so: '5', nhan: 'fanpage SAN tôi quản trị nội dung, hình ảnh và video' },
+  { so: '139,8K', nhan: 'lượt thích trên kênh TikTok SAN OFFICIAL tôi quay dựng' },
+  { so: '10,9K', nhan: 'người đăng ký kênh YouTube Thế Giới Người Già TV' },
+  { so: '4', nhan: 'website và web app tôi xây dựng hoặc nâng cấp' },
+];
+
+const viecLam = [
+  { ten: 'Quản trị fanpage', mo_ta: 'Social Media, Marketing Content và thiết kế hình ảnh cho 5 fanpage của SAN.', href: '/du-an/fanpage-san' },
+  { ten: 'Quay và dựng video', mo_ta: 'MV, phóng sự, Shorts và TikTok cho 3 kênh YouTube, kênh TikTok và các page.', href: '/du-an/video-youtube-tiktok' },
+  { ten: 'Phát triển CRM', mo_ta: 'Hệ thống chăm sóc khách hàng nội bộ: task, khách hàng 360, ticket, đơn hàng, chatbot AI.', href: '/du-an/san-crm' },
+  { ten: 'Xây dựng website', mo_ta: 'Tự tay làm 100% website SAN Care Academy và SAN Mẹ và Bé.', href: '/du-an/san-care-academy-web' },
+  { ten: 'Nâng cấp website', mo_ta: 'Sửa đổi, nâng cấp sancareacademy.com và sanpro.vn.', href: '/du-an/sanpro-vn' },
+  { ten: 'Viết bài chuẩn SEO', mo_ta: 'Viết, đăng và chỉnh sửa bài trực tiếp trên sancareacademy.com và sanpro.vn.', href: '/du-an/sanpro-vn' },
+  { ten: 'Công cụ AI cho team', mo_ta: 'Xây tool AI bổ trợ công việc, giúp cả đội hoàn thành việc nhanh hơn.', href: '/du-an/cong-cu-ai' },
+];
+
+const kinhNghiem = [
+  { nam: '2025 – 2026', vai: 'Marketing & AI Engineer', noi: 'Công ty CP Công nghệ & Dịch vụ SANTEK' },
+  { nam: '2025', vai: 'Social Media (remote), dự án SanPro', noi: 'Công ty TNHH Tư vấn & Đầu tư CM' },
+  { nam: '2025', vai: 'Co-Founder', noi: 'Cá Bướng 2Hand' },
+  { nam: '2022 – 2025', vai: 'Nhân viên bảo trì', noi: 'Công ty TNHH Công nghệ & Dịch vụ Nhất Tín' },
 ];
 ---
-<Base title="Phan Nguyễn Quốc Quyền: Marketing & AI Engineer" bar={false}>
-  <!-- Hero: inset photograph, crossing wordmark -->
-  <div class="stage-wrap">
-    <figure class="hero-pic tint">
-      <img class="photo" src="/anh/p304.jpg" alt="Bàn tay chỉnh các cần gạt trên bàn trộn âm thanh" width="1200" height="1500" fetchpriority="high" />
-    </figure>
-
-    <section class="hero" aria-labelledby="ten">
-      <header class="hero-top">
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-chinh">Menu</button>
-        <nav class="nav" id="nav-chinh" aria-label="Chính">
-          <a href="/du-an">Dự án</a>
-          <a href="/gioi-thieu">Giới thiệu</a>
-          <a href="/gioi-thieu#kinh-nghiem">Kinh nghiệm</a>
-          <a href="#dich-vu">Dịch vụ</a>
-          <a class="btn" href="/lien-he">Liên hệ</a>
-        </nav>
-      </header>
-      <div class="hero-mid">
-      <p class="hero-lead">
-        Phan Nguyễn Quốc Quyền, Marketing &amp; AI Engineer ở TP.&nbsp;Hồ&nbsp;Chí&nbsp;Minh. Tôi làm content, quảng cáo, video, web và app.
-      </p>
-      <a class="btn hero-cta" href="/du-an">Xem các dự án</a>
+<Base title="Phan Nguyễn Quốc Quyền | Marketing & AI Engineer">
+  <!-- Hero: who I am -->
+  <section class="hero wrap" aria-labelledby="ten">
+    <div class="hero__text">
+      <h1 id="ten" class="hero__name rise">Phan Nguyễn<br />Quốc Quyền</h1>
+      <p class="hero__role rise" style="--i:1">Marketing &amp; AI Engineer tại SAN</p>
+      <p class="hero__lead rise" style="--i:2">Tôi quản trị fanpage, quay dựng video, xây website, phát triển CRM và làm công cụ AI cho đội ngũ, tất cả trong một người.</p>
+      <div class="hero__cta rise" style="--i:3">
+        <a class="btn" href="/du-an">Xem dự án
+          <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#gioi-thieu">Về tôi</a>
       </div>
-      <h1 id="ten" class="hero-name"><span class="hero-name__in">quyền</span></h1>
-    </section>
+    </div>
+    <ChanDung class="hero__pic rise" eager />
+  </section>
 
-    <section class="intro" aria-labelledby="muc-tieu">
-      <h2 id="muc-tieu" class="rise">Học mọi mảng của marketing</h2>
-      <p class="intro__text rise" style="--i:1">
-        Tôi muốn làm vững mọi mảng của marketing, dùng ngay những gì đã học vào việc thật, và tiếp tục học để tạo ra giá trị cho khách hàng và doanh nghiệp.
-      </p>
-      <dl class="facts rise" style="--i:2">
-        <div><dt>Đang học</dt><dd>Thương mại điện tử, Đại học Nguyễn Tất Thành</dd></div>
-        <div><dt>GPA</dt><dd>3.28</dd></div>
-        <div><dt>Đang làm</dt><dd>Marketing &amp; AI Engineer tại SANTEK</dd></div>
-        <div><dt>Trước đó</dt><dd>Ba năm bảo trì kỹ thuật, đồng sáng lập một shop 2hand</dd></div>
-      </dl>
-      <a class="btn rise" style="--i:3" href="/du-an">Xem các dự án</a>
-    </section>
-  </div>
+  <section class="stats wrap" aria-label="Con số nổi bật">
+    <ul>
+      {soLieu.map((s, i) => (
+        <li class="rise" style={`--i:${i}`}>
+          <span class="stats__so">{s.so}</span>
+          <span class="stats__nhan">{s.nhan}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
 
-  <!-- Work: small index, large picture -->
-  <section class="work" id="du-an" aria-labelledby="viec-da-lam" style={`--n:${duAn.length}`}>
-    <div class="work__stage">
-      <div class="work__left">
-        <h2 id="viec-da-lam" class="work__title">Việc tôi đã làm</h2>
-        <ol class="work__index">
-          {duAn.map((d, i) => (
-            <li>
-              <a href={`/du-an/${d.id}`} class="work__row" data-i={i} aria-current={i === 0 ? 'true' : undefined}>
-                <span class="work__name">{d.data.ten}</span>
-                <span class="work__meta">{d.data.nam}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <div class="work__pics">
-        {duAn.map((d, i) => (
-          <a href={`/du-an/${d.id}`} class="work__pic tint" data-i={i} data-on={i === 0 ? '' : undefined} tabindex="-1" aria-hidden="true">
-            <img class="photo" src={d.data.anh} alt="" width="1200" height="1500" loading="lazy" />
-            <span class="work__cap">
-              <span class="work__role">{d.data.vai_tro}</span>
-              <span>{d.data.mo_ta}</span>
+  <!-- About -->
+  <section class="about wrap sec" id="gioi-thieu" aria-labelledby="ve-toi">
+    <div class="about__text">
+      <h2 id="ve-toi" class="rise">Về tôi</h2>
+      <p class="about__big rise" style="--i:1">Tôi làm marketing nhưng không dừng ở viết bài. Tôi tự quay, tự dựng, tự làm web và tự xây công cụ để việc chạy nhanh hơn.</p>
+      <p class="rise" style="--i:2">Tôi bắt đầu đi làm bằng nghề bảo trì máy móc ở các trạm khí thải, nước thải. Ba năm ở hiện trường dạy tôi kiểm tra kỹ trước khi tin, và sửa tận gốc thay vì vá tạm.</p>
+      <p class="rise" style="--i:3">Song song với việc học Thương mại điện tử ở Đại học Nguyễn Tất Thành, tôi đồng sáng lập shop 2hand Cá Bướng, rồi làm Social Media cho dự án SanPro. Hiện tôi là Marketing &amp; AI Engineer tại SAN, nơi tôi phụ trách từ fanpage, video, website đến CRM nội bộ.</p>
+      <p class="rise" style="--i:4">Ngoài giờ làm, tôi hát và viết nhạc ở trang <a href="/du-an/cua-hang-tien-suy">Cửa Hàng Tiện “Suy”</a>.</p>
+    </div>
+    <dl class="about__facts rise" style="--i:2">
+      <div><dt>Đang làm</dt><dd>Marketing &amp; AI Engineer, SANTEK</dd></div>
+      <div><dt>Học vấn</dt><dd>Thương mại điện tử, ĐH Nguyễn Tất Thành, GPA 3.28</dd></div>
+      <div><dt>Thế mạnh</dt><dd>Content, Edit video, Design, Chạy Ads, AI</dd></div>
+      <div><dt>Công cụ</dt><dd>Canva, công cụ dựng video, AI, tin học văn phòng</dd></div>
+      <div><dt>Sở thích</dt><dd>Sáng tạo, ca hát, viết nhạc, xe cộ, đồ công nghệ</dd></div>
+      <div><dt>Nơi ở</dt><dd>TP. Hồ Chí Minh</dd></div>
+    </dl>
+  </section>
+
+  <!-- What I do -->
+  <section class="sec wrap" aria-labelledby="viec-lam">
+    <div class="sec__head">
+      <h2 id="viec-lam" class="rise">Việc tôi làm</h2>
+      <p class="rise" style="--i:1">Bảy mảng việc tôi trực tiếp đảm nhận tại SAN, mỗi mảng dẫn tới sản phẩm thật.</p>
+    </div>
+    <ul class="skills">
+      {viecLam.map((v, i) => (
+        <li class="rise" style={`--i:${i % 2}`}>
+          <a href={v.href}>
+            <h3>{v.ten}</h3>
+            <p>{v.mo_ta}</p>
+            <span class="skills__go" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
           </a>
-        ))}
-      </div>
-    </div>
-    {duAn.map((_, i) => <div class="work__step" data-step={i} aria-hidden="true"></div>)}
-  </section>
-
-  <!-- About: a short letter -->
-  <section class="letter" aria-labelledby="thu-ngan">
-    <div class="letter__col">
-      <span class="letter__mark rise" aria-hidden="true">Q</span>
-      <h2 id="thu-ngan" class="letter__h rise">Vài dòng về tôi</h2>
-      <div class="letter__body">
-        <p class="rise" style="--i:1">Tôi bắt đầu đi làm bằng nghề bảo trì: ba năm đi các trạm khí thải và nước thải, sửa máy móc thật, ở hiện trường thật. Nghề đó dạy tôi kiểm tra kỹ trước khi tin vào bất cứ điều gì.</p>
-        <p class="rise" style="--i:2">Rồi tôi rẽ sang thương mại điện tử. Vừa học ở Đại học Nguyễn Tất Thành, tôi vừa cùng bạn mở <span class="mark">Cá Bướng 2Hand</span>, tự chụp ảnh, viết bài, chạy quảng cáo và trả lời khách.</p>
-        <p class="rise" style="--i:3">Hiện tôi làm Marketing &amp; AI Engineer ở SANTEK: SEO, quảng cáo, mạng xã hội, và cả làm web, app. Tôi dùng AI hằng ngày để làm nhanh hơn những việc lặp lại, để có thời gian cho những việc cần nghĩ.</p>
-        <p class="rise" style="--i:4">Ngoài giờ làm, tôi hát, viết nhạc, mê xe và đồ công nghệ. Nếu bạn cần một người vừa làm nội dung vừa hiểu kỹ thuật, hãy nhắn cho tôi.</p>
-      </div>
-      <p class="letter__sign rise">Quốc Quyền</p>
-      <p class="letter__role rise">Marketing &amp; AI Engineer</p>
-    </div>
-  </section>
-
-  <!-- List: the printed sheet of services -->
-  <section class="sheet-band" id="dich-vu" aria-labelledby="dich-vu-h">
-    <div class="sheet rise">
-      <h2 id="dich-vu-h" class="sheet__h">Những việc tôi nhận</h2>
-      <p class="sheet__note">Mỗi việc kèm nơi tôi đã làm nó.</p>
-      {dichVu.map((g) => (
-        <div class="sheet__group">
-          <h3 class="sheet__g">{g.nhom}</h3>
-          <ul>
-            {g.muc.map((m) => (
-              <li>
-                <span class="sheet__item">{m.ten}</span>
-                <span class="sheet__where">{m.noi}</span>
-                <span class="sheet__desc">{m.mo_ta}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        </li>
       ))}
-      <p class="sheet__end">Làm tại TP. Hồ Chí Minh hoặc từ xa<br />Liên hệ qua email hoặc điện thoại</p>
+    </ul>
+  </section>
+
+  <!-- Featured work -->
+  <section class="sec wrap" aria-labelledby="noi-bat">
+    <div class="sec__head">
+      <h2 id="noi-bat" class="rise">Dự án nổi bật</h2>
+      <p class="rise" style="--i:1">Ảnh chụp trực tiếp từ sản phẩm. Bấm vào từng dự án để xem chi tiết và đường dẫn.</p>
     </div>
+    <div class="feat">
+      {noiBat.map((d, i) => (
+        <article class={`feat__item ${i % 2 ? 'feat__item--rev' : ''}`}>
+          <a class="feat__shot rise" href={`/du-an/${d.id}`} tabindex="-1" aria-hidden="true">
+            <img src={d.data.anh} alt="" width="1440" height="900" loading="lazy" />
+          </a>
+          <div class="feat__text rise" style="--i:1">
+            <h3><a href={`/du-an/${d.id}`}>{d.data.ten}</a></h3>
+            <p class="feat__meta">{d.data.vai_tro} · {d.data.nam}</p>
+            <p>{d.data.mo_ta}</p>
+            {d.data.trang_thai && <p class="feat__status">{d.data.trang_thai}</p>}
+            {d.data.so_lieu && (
+              <dl class="feat__nums">
+                {d.data.so_lieu.slice(0, 2).map((s) => <div><dt>{s.nhan}</dt><dd>{s.so}</dd></div>)}
+              </dl>
+            )}
+            <a class="feat__link" href={`/du-an/${d.id}`}>Xem chi tiết<span class="sr-only"> {d.data.ten}</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="feat__all rise"><a class="btn btn--ghost" href="/du-an">Xem cả {duAn.length} dự án</a></div>
+  </section>
+
+  <!-- Experience -->
+  <section class="sec wrap exp" aria-labelledby="kn">
+    <div class="sec__head">
+      <h2 id="kn" class="rise">Kinh nghiệm</h2>
+      <p class="rise" style="--i:1"><a href="/gioi-thieu">Xem đầy đủ kinh nghiệm, học vấn và kỹ năng</a></p>
+    </div>
+    <ol class="exp__list">
+      {kinhNghiem.map((k, i) => (
+        <li class="rise" style={`--i:${i}`}>
+          <span class="exp__nam">{k.nam}</span>
+          <span class="exp__vai">{k.vai}</span>
+          <span class="exp__noi">{k.noi}</span>
+        </li>
+      ))}
+    </ol>
   </section>
 
   <Contact />
 </Base>
 
-<script>
-  // Hero menu on phones
-  const btn = document.querySelector<HTMLButtonElement>('.hero .menu-btn');
-  const nav = document.getElementById('nav-chinh');
-  btn?.addEventListener('click', () => {
-    const open = nav!.classList.toggle('open');
-    btn.setAttribute('aria-expanded', String(open));
-    btn.textContent = open ? 'Đóng' : 'Menu';
-  });
-
-  // Work stage: the scroll (or hovering/focusing a row) picks the picture
-  const rows = [...document.querySelectorAll<HTMLAnchorElement>('.work__row')];
-  const pics = [...document.querySelectorAll<HTMLElement>('.work__pic')];
-  const show = (i: number) => {
-    rows.forEach((r, k) => k === i ? r.setAttribute('aria-current', 'true') : r.removeAttribute('aria-current'));
-    pics.forEach((p, k) => p.toggleAttribute('data-on', k === i));
-  };
-  rows.forEach((r, i) => {
-    r.addEventListener('mouseenter', () => show(i));
-    r.addEventListener('focus', () => show(i));
-  });
-  const so = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) show(Number((e.target as HTMLElement).dataset.step));
-  }, { rootMargin: '-50% 0px -50% 0px' });
-  document.querySelectorAll('.work__step').forEach((s) => so.observe(s));
-
-  // Signature move: the name settles as the first screen leaves
-  const name = document.querySelector<HTMLElement>('.hero-name__in');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (name && !reduce && !CSS.supports('animation-timeline: scroll()')) {
-    const onScroll = () => {
-      const p = Math.min(1, window.scrollY / window.innerHeight);
-      name.style.transform = `scale(${1 - p * 0.07})`;
-    };
-    addEventListener('scroll', onScroll, { passive: true });
-  }
-</script>
-
 <style>
-  /* ---------- Hero ---------- */
-  .stage-wrap { display: grid; grid-template-columns: 47% 1fr; position: relative; }
-  .hero-pic { grid-row: 1 / span 2; margin: 0; position: sticky; top: 20px; height: calc(100svh - 40px); margin: 20px 0 20px 20px; }
-  .hero-pic .photo { animation: drift 24s var(--ease) infinite alternate; transform-origin: 40% 60%; }
-  @keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-1.5%, 1%); } }
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; padding-top: clamp(32px, 6vw, 80px); }
+  .hero__name { font-size: var(--step-display); letter-spacing: -0.05em; line-height: .95; }
+  .hero__role { margin-top: 28px; font-size: var(--step-h3); font-weight: 700; color: var(--accent); letter-spacing: -0.02em; }
+  .hero__lead { margin-top: 16px; font-size: var(--step-lead); max-width: 40ch; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .hero :global(.hero__pic) { width: 100%; max-height: 78svh; }
 
-  .hero { grid-column: 2; min-height: 100svh; position: relative; padding: var(--m); display: flex; flex-direction: column; }
-  .hero-top { display: flex; justify-content: flex-end; }
-  .hero-mid { margin: auto; padding-bottom: 16svh; max-width: 26ch; display: flex; flex-direction: column; align-items: flex-start; }
-  .hero-lead { margin: 0; max-width: 26ch; font-size: var(--step-lead); line-height: 1.35; color: var(--paper); }
-  .hero-cta { margin-top: 32px; }
-  .hero-name {
-    position: absolute; right: var(--m); bottom: 40px;
-    font-size: clamp(120px, 15vw, 240px); line-height: .8; letter-spacing: -0.04em;
-    color: var(--ink); white-space: nowrap; z-index: 3; margin-left: -12vw;
+  /* Stats */
+  .stats { margin-top: clamp(56px, 7vw, 104px); }
+  .stats ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .stats li { background: var(--surface); padding: clamp(20px, 2.4vw, 36px); border-radius: var(--r); display: grid; gap: 8px; align-content: start; }
+  .stats__so { font-size: clamp(2.5rem, 1.6rem + 3vw, 4.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stats__nhan { font-size: 16px; line-height: 1.45; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 6vw, 112px); align-items: start; }
+  .about h2 { font-size: var(--step-head); }
+  .about__big { font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; margin: 28px 0 28px; max-width: 30ch; }
+  .about__text > p + p { margin-top: 1em; }
+  .about__text p:not(.about__big) { max-width: 62ch; }
+  .about__text a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+  .about__facts { margin: 0; display: grid; gap: 0; background: var(--surface); border-radius: var(--r); padding: 8px 0; position: sticky; top: 96px; }
+  .about__facts div { padding: 16px clamp(20px, 2.4vw, 32px); display: grid; gap: 2px; }
+  .about__facts div + div { padding-top: 0; }
+  .about__facts dt { font-size: var(--step-small); color: var(--muted); }
+  .about__facts dd { margin: 0; font-weight: 600; }
+
+  /* Skills list */
+  .skills { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .skills a { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; padding: clamp(20px, 2.4vw, 32px); background: var(--surface); border-radius: var(--r); text-decoration: none; height: 100%; transition: background-color .25s, color .25s; }
+  .skills h3 { font-size: var(--step-h3); }
+  .skills p { grid-column: 1; color: var(--muted); transition: color .25s; }
+  .skills__go { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--accent); transition: transform .25s var(--ease); }
+  .skills a:hover, .skills a:focus-visible { background: var(--accent); color: #fff; }
+  .skills a:hover p, .skills a:focus-visible p { color: #fff; }
+  .skills a:hover .skills__go { transform: translateX(4px); }
+  .skills li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+  /* Featured */
+  .feat { display: grid; gap: clamp(64px, 8vw, 128px); }
+  .feat__item { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
+  .feat__item--rev .feat__shot { order: 2; }
+  .feat__shot { display: block; background: var(--surface); padding: clamp(12px, 2vw, 28px); border-radius: var(--r); overflow: hidden; }
+  .feat__shot img { width: 100%; border-radius: 4px; transition: transform .8s var(--ease); }
+  .feat__shot:hover img { transform: scale(1.025); }
+  .feat__meta { color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+  .feat__text h3 { font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem); letter-spacing: -0.035em; font-weight: 800; margin: 0 0 12px; }
+  .feat__text h3 a { text-decoration: none; }
+  .feat__text h3 a:hover { color: var(--accent); }
+  .feat__status { margin-top: 12px; font-weight: 600; }
+  .feat__nums { margin: 24px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .feat__nums div { display: flex; flex-direction: column-reverse; gap: 4px; }
+  .feat__nums dd { margin: 0; font-size: 2.25rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--accent); }
+  .feat__nums dt { font-size: var(--step-small); color: var(--muted); }
+  .feat__link { display: inline-block; margin-top: 24px; font-weight: 700; color: var(--accent); text-underline-offset: 4px; }
+  .feat__all { margin-top: clamp(56px, 6vw, 96px); display: flex; justify-content: center; }
+
+  /* Experience */
+  .exp__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .exp__list li { display: grid; grid-template-columns: 10rem 1.2fr 1fr; gap: 8px 32px; padding: 24px clamp(20px, 2.4vw, 32px); background: var(--surface); border-radius: var(--r); align-items: baseline; }
+  .exp__nam { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .exp__vai { font-size: var(--step-h3); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+  .exp__noi { color: var(--muted); }
+  .exp .sec__head a { color: var(--accent); font-weight: 600; text-underline-offset: 4px; }
+
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero :global(.hero__pic) { max-width: 360px; aspect-ratio: 1; }
+    .stats ul { grid-template-columns: 1fr 1fr; }
+    .about { grid-template-columns: 1fr; }
+    .about__facts { position: static; }
+    .skills { grid-template-columns: 1fr; }
+    .feat__item, .feat__item--rev { grid-template-columns: 1fr; }
+    .feat__item--rev .feat__shot { order: 0; }
+    .exp__list li { grid-template-columns: 1fr; }
   }
-  .hero-name__in { display: block; transform-origin: right bottom; }
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .hero-name__in { animation: settle linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
-      @keyframes settle { to { transform: scale(.93); } }
-    }
-  }
-
-  .intro { grid-column: 2; padding: var(--gap-section) var(--m) var(--gap-section) clamp(32px, 7vw, 120px); max-width: 760px; display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
-  .intro h2 { font-size: var(--step-head); color: var(--paper); }
-  .intro__text { font-size: var(--step-lead); line-height: 1.4; max-width: 30ch; }
-  .facts { margin: 16px 0 0; display: grid; gap: 0; width: 100%; }
-  .facts div { display: grid; grid-template-columns: 9rem 1fr; gap: 16px; padding: 16px 20px; }
-  .facts div:nth-child(odd) { background: var(--surface); }
-  .facts dt { color: var(--muted); }
-  .facts dd { margin: 0; }
-
-  @media (max-width: 760px) {
-    .stage-wrap { grid-template-columns: 1fr; }
-    .hero-pic { grid-row: 1; position: relative; top: 0; height: 58svh; margin: 12px 12px 0; }
-    .hero { grid-column: 1; grid-row: 2; min-height: 0; padding: 0 var(--m) 48px; }
-    .hero-top { position: absolute; top: calc(-58svh + 12px); left: 12px; right: 12px; padding: 12px; justify-content: space-between; z-index: 4; }
-    .hero-top .menu-btn { color: var(--paper); }
-    .hero-top .nav a:not(.btn) { display: none; }
-    .hero-top .nav.open { position: fixed; inset: 0; background: var(--bg); flex-direction: column; justify-content: center; font-size: 36px; font-family: var(--f-display); z-index: 40; }
-    .hero-top .nav.open a:not(.btn) { display: block; }
-    .hero-top .menu-btn { display: inline-flex; background: none; border: 0; font: 500 15px var(--f-text); cursor: pointer; z-index: 41; position: relative; }
-    .hero-name { position: relative; right: auto; bottom: auto; order: -1; font-size: 27vw; margin: -6vw 0 0; }
-    .hero-mid { margin: 0; padding: 0; max-width: none; }
-    .hero-lead { margin: 28px 0 0; padding: 0; font-size: 18px; max-width: none; }
-    .hero-cta { margin-top: 24px; align-self: flex-start; }
-    .intro { grid-column: 1; grid-row: 3; padding: 96px var(--m); }
-    .facts div { grid-template-columns: 1fr; gap: 2px; }
-  }
-
-  /* ---------- Work ---------- */
-  .work { position: relative; margin-top: 40px; }
-  .work__stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: 38fr 62fr; overflow: hidden; background: var(--bg); z-index: 1; }
-  .work__step { height: 70svh; }
-  .work__step:first-of-type { margin-top: -70svh; }
-  .work__left { padding: 40px var(--m) 32px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
-  .work__title { font-size: clamp(56px, 7vw, 120px); line-height: .95; color: var(--paper); max-width: 6ch; }
-  .work__index { list-style: none; margin: 0; padding: 0; }
-  .work__row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; text-decoration: none; color: var(--muted); transition: color .3s, transform .3s var(--ease); }
-  .work__row:hover { transform: translateX(8px); }
-  .work__row[aria-current] { color: var(--paper); }
-  .work__name { font-family: var(--f-display); font-size: clamp(22px, 1.9vw, 30px); line-height: 1.15; }
-  .work__meta { font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .work__pics { position: relative; }
-  .work__pic { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path .9s var(--ease); display: block; color: var(--paper); text-decoration: none; }
-  .work__pic[data-on] { clip-path: inset(0); z-index: 1; }
-  .work__pic:not([data-on]) .work__cap { visibility: hidden; }
-  .work__pic .photo { transition: transform 1.4s var(--ease); transform: scale(1.06); }
-  .work__pic[data-on] .photo { transform: scale(1); }
-  .work__cap { position: absolute; left: 0; bottom: 0; z-index: 2; background: var(--bg); padding: 20px 28px; max-width: min(520px, 90%); display: grid; gap: 4px; font-size: 16px; }
-  .work__role { font-family: var(--f-display); font-size: var(--step-lead); color: var(--ink); }
-  @media (prefers-reduced-motion: reduce) { .work__pic { transition: none; } .work__pic .photo { transition: none; transform: none; } }
-
-  @media (max-width: 760px) {
-    .work__stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-    .work__left { padding: 24px var(--m) 16px; gap: 20px; }
-    .work__title { font-size: 13vw; max-width: none; }
-    .work__index { order: 2; }
-    .work__pics { order: 1; min-height: 34svh; margin: 0 var(--m); }
-    .work__left { display: contents; }
-    .work__title { padding: 24px var(--m) 16px; }
-    .work__index { padding: 12px var(--m) 24px; }
-    .work__row { padding: 8px 0; }
-    .work__cap { padding: 12px 16px; font-size: 14px; }
-  }
-
-  /* ---------- Letter ---------- */
-  .letter { padding: var(--gap-section) var(--m); display: grid; grid-template-columns: 1fr minmax(0, 560px) 1fr; background: var(--surface); }
-  .letter__col { grid-column: 2; }
-  .letter__mark { width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-family: var(--f-display); font-size: 26px; }
-  .letter__h { font-size: var(--step-head); color: var(--paper); margin: 28px 0 32px; }
-  .letter__body { display: grid; gap: 1.2em; }
-  .letter__body p { color: var(--paper); }
-  .mark { background: var(--ink); color: var(--bg); padding: 0 .25em; }
-  .letter__sign { margin-top: 48px; font-size: 24px; font-style: italic; color: var(--ink); }
-  .letter__role { font-size: var(--step-small); color: var(--muted); }
-
-  /* ---------- Sheet ---------- */
-  .sheet-band { padding: 120px var(--m); display: grid; grid-template-columns: repeat(12, 1fr); position: relative; }
-  .sheet-band::before { content: ''; position: absolute; left: var(--m); top: 120px; bottom: 120px; width: calc(50% - var(--m) * 2); background: url('/anh/p491.jpg') center / cover; filter: grayscale(1) contrast(1.05); opacity: .9; }
-  .sheet {
-    grid-column: 7 / 13; position: relative; background: var(--paper); color: var(--paper-ink); padding: 72px 64px; text-align: center;
-    --s: 12px;
-    -webkit-mask: radial-gradient(var(--s) at 50% 0, #0000 98%, #000) 50% 0 / calc(var(--s) * 2.2) 51% repeat-x, radial-gradient(var(--s) at 50% 100%, #0000 98%, #000) 50% 100% / calc(var(--s) * 2.2) 51% repeat-x; /* taste-skill-ignore: scalloped paper edge mask, not a fill */
-            mask: radial-gradient(var(--s) at 50% 0, #0000 98%, #000) 50% 0 / calc(var(--s) * 2.2) 51% repeat-x, radial-gradient(var(--s) at 50% 100%, #0000 98%, #000) 50% 100% / calc(var(--s) * 2.2) 51% repeat-x; /* taste-skill-ignore */
-  }
-  .sheet__h { font-size: clamp(2.25rem, 1.8rem + 1.4vw, 3rem); }
-  .sheet__note { font-size: 15px; color: var(--paper-muted); margin-top: 12px; }
-  .sheet__group { margin-top: 56px; }
-  .sheet__g { font-size: 24px; margin-bottom: 20px; }
-  .sheet ul { list-style: none; margin: 0 auto; padding: 0; max-width: 440px; display: grid; gap: 16px; text-align: left; }
-  .sheet li { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; }
-  .sheet__item { font-size: 17px; font-weight: 500; }
-  .sheet__where { font-size: 15px; color: var(--paper-muted); text-align: right; }
-  .sheet__desc { grid-column: 1 / -1; font-size: 14px; color: var(--paper-muted); }
-  .sheet__end { margin-top: 56px; font-size: 15px; line-height: 1.6; }
-  @media (max-width: 900px) {
-    .sheet-band { grid-template-columns: 1fr; padding-inline: 10px; }
-    .sheet-band::before { display: none; }
-    .sheet { grid-column: 1; padding: 56px 28px; }
+  @media (max-width: 480px) {
+    .hero :global(.hero__pic) { max-width: 240px; }
   }
 </style>

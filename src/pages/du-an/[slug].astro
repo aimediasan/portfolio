@@ -8,53 +8,116 @@ export async function getStaticPaths() {
 }
 const { d, next } = Astro.props;
 const { Content } = await render(d);
+const anhPhu = d.data.anh_phu ?? [];
+const doc = (src: string) => src.endsWith('-dt.webp');
 ---
-<Base title={`${d.data.ten} · Phan Nguyễn Quốc Quyền`} description={d.data.mo_ta} image={d.data.anh}>
-  <article class="split">
-    <figure class="split__pic tint">
-      <img class="photo" src={d.data.anh} alt={d.data.anh_alt} width="1200" height="1500" />
-    </figure>
-    <div class="split__col">
-      <h1 class="rise">{d.data.ten}</h1>
-      <p class="lead rise" style="--i:1">{d.data.mo_ta}</p>
+<Base title={`${d.data.ten} | Phan Nguyễn Quốc Quyền`} description={d.data.mo_ta} image={d.data.anh}>
+  <article>
+    <header class="wrap head">
+      <div>
+        <h1 class="rise">{d.data.ten}</h1>
+        <p class="lead rise" style="--i:1">{d.data.mo_ta}</p>
+        {d.data.trang_thai && <p class="status rise" style="--i:2">{d.data.trang_thai}</p>}
+      </div>
       <dl class="meta rise" style="--i:2">
         <div><dt>Vai trò</dt><dd>{d.data.vai_tro}</dd></div>
         <div><dt>Thời gian</dt><dd>{d.data.nam}</dd></div>
         <div><dt>Đơn vị</dt><dd>{d.data.don_vi}</dd></div>
         <div><dt>Lĩnh vực</dt><dd>{d.data.linh_vuc.join(', ')}</dd></div>
       </dl>
-      {d.data.lien_ket && <a class="btn rise" href={d.data.lien_ket} rel="noopener">Xem trang dự án</a>}
-      <div class="prose rise" style="--i:3"><Content /></div>
-      <a class="next" href={`/du-an/${next.id}`}>
-        <strong>{next.data.ten}</strong>
-        <span>Dự án tiếp theo</span>
-      </a>
-      <a class="back" href="/du-an">Xem tất cả dự án</a>
+    </header>
+
+    <figure class="wrap main-shot rise">
+      <div class="shot"><img src={d.data.anh} alt={d.data.anh_alt} width="1600" height="1000" /></div>
+    </figure>
+
+    {d.data.so_lieu && (
+      <section class="wrap nums" aria-label="Số liệu">
+        <ul>
+          {d.data.so_lieu.map((s, i) => (
+            <li class="rise" style={`--i:${i}`}><span class="nums__so">{s.so}</span><span>{s.nhan}</span></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <div class="wrap body">
+      <div class="prose rise"><Content /></div>
+      {d.data.lien_ket && (
+        <aside class="links rise" style="--i:1" aria-labelledby="lk">
+          <h2 id="lk">Xem trực tiếp</h2>
+          <ul>
+            {d.data.lien_ket.map((l) => (
+              <li><a href={l.url} target="_blank" rel="noopener">{l.ten}<span class="sr-only"> (mở tab mới)</span>
+                <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a></li>
+            ))}
+          </ul>
+        </aside>
+      )}
     </div>
+
+    {anhPhu.length > 0 && (
+      <section class="wrap gallery" aria-labelledby="hinh-anh">
+        <h2 id="hinh-anh" class="rise">Hình ảnh</h2>
+        <div class="gallery__grid">
+          {anhPhu.map((a, i) => (
+            <figure class={`shot rise ${doc(a.src) ? 'shot--phone' : ''}`} style={`--i:${i % 2}`}>
+              <img src={a.src} alt={a.alt} loading="lazy" width={doc(a.src) ? 390 : 1200} height={doc(a.src) ? 844 : 700} />
+              {a.chu_thich && <figcaption>{a.chu_thich}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <nav class="wrap next-wrap" aria-label="Dự án tiếp theo">
+      <a class="next" href={`/du-an/${next.id}`}>
+        <span class="next__label">Dự án tiếp theo</span>
+        <span class="next__name">{next.data.ten}</span>
+        <svg width="40" height="40" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="all" href="/du-an">Xem tất cả dự án</a>
+    </nav>
   </article>
 </Base>
 
 <style>
-  .split { display: grid; grid-template-columns: 45% 1fr; gap: clamp(32px, 6vw, 96px); padding: 0 var(--m); }
-  .split__pic { position: sticky; top: var(--m); height: calc(100svh - var(--m) * 2); margin: 0; }
-  .split__col { padding: 24px 0 var(--gap-section); max-width: 640px; }
-  .split__col > h1 { margin-top: 24px; }
-  .back { display: inline-block; font-size: 15px; color: var(--muted); text-underline-offset: 4px; margin-top: 32px; }
-  .back:hover { color: var(--ink); }
-  h1 { font-size: clamp(48px, 5.6vw, 96px); line-height: .95; color: var(--paper); }
-  .lead { font-size: var(--step-lead); line-height: 1.4; margin-top: 28px; max-width: 32ch; }
-  .meta { margin: 48px 0; display: grid; }
-  .meta div { display: grid; grid-template-columns: 8rem 1fr; gap: 16px; padding: 14px 18px; }
-  .meta div:nth-child(odd) { background: var(--surface); }
-  .meta dt { color: var(--muted); }
-  .meta dd { margin: 0; }
-  .next { display: grid; gap: 8px; margin-top: 120px; padding: 32px; background: var(--ink); color: var(--bg); text-decoration: none; transition: transform .3s var(--ease); }
-  .next:hover { transform: translateY(-4px); }
-  .next strong { font-family: var(--f-display); font-weight: 400; font-size: clamp(2rem, 1.5rem + 2vw, 3rem); line-height: 1; }
-  @media (max-width: 1000px) {
-    .split { grid-template-columns: 1fr; gap: 0; }
-    .split__pic { position: relative; top: 0; height: 56svh; }
-    .split__col { padding-top: 24px; }
-    .meta div { grid-template-columns: 1fr; gap: 2px; }
+  .head { padding-top: clamp(32px, 6vw, 80px); display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px clamp(32px, 6vw, 96px); align-items: end; }
+  h1 { font-size: clamp(2.125rem, 1.2rem + 5vw, 6rem); letter-spacing: -0.05em; }
+  .lead { font-size: var(--step-lead); margin-top: 24px; max-width: 44ch; }
+  .status { margin-top: 16px; display: inline-block; background: var(--ink); color: #fff; padding: 6px 12px; border-radius: 4px; font-weight: 600; font-size: 15px; }
+  .meta { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; background: var(--surface); padding: clamp(20px, 2.4vw, 32px); border-radius: var(--r); }
+  .meta dt { font-size: var(--step-small); color: var(--muted); }
+  .meta dd { margin: 0; font-weight: 600; }
+  .main-shot { margin-top: clamp(40px, 5vw, 72px); margin-bottom: 0; }
+  .nums ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+  .nums li { background: var(--accent); color: #fff; padding: clamp(20px, 2.4vw, 32px); border-radius: var(--r); display: grid; gap: 6px; }
+  .nums__so { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+  .body { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(32px, 6vw, 96px); padding-top: clamp(56px, 7vw, 112px); align-items: start; }
+  .prose :global(p:last-child em), .prose :global(p:last-child) { color: var(--muted); }
+  .links { background: var(--surface); padding: clamp(20px, 2.4vw, 32px); border-radius: var(--r); position: sticky; top: 96px; }
+  .links h2 { font-size: var(--step-h3); letter-spacing: -0.02em; margin-bottom: 16px; }
+  .links ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .links a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; font-weight: 600; text-decoration: none; color: var(--ink); transition: color .2s; }
+  .links a:hover { color: var(--accent); }
+  .links svg { flex: none; color: var(--accent); }
+  .gallery { padding-top: clamp(72px, 8vw, 128px); }
+  .gallery h2 { font-size: var(--step-head); margin-bottom: clamp(32px, 4vw, 56px); }
+  .gallery__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; align-items: start; }
+  .shot--phone { display: flex; flex-direction: column; align-items: center; }
+  .shot--phone img { max-width: 300px; }
+  .next-wrap { padding-top: clamp(72px, 8vw, 128px); display: grid; gap: 20px; justify-items: start; }
+  .next { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; align-items: center; padding: clamp(28px, 4vw, 56px); background: var(--ink); color: #fff; border-radius: var(--r); text-decoration: none; }
+  .next__label { color: #ffb3b6; font-weight: 600; }
+  .next__name { grid-column: 1; font-size: clamp(1.625rem, 1rem + 3vw, 4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
+  .next svg { grid-column: 2; grid-row: 1 / span 2; transition: transform .25s var(--ease); }
+  .next:hover svg { transform: translateX(8px); }
+  .all { color: var(--accent); font-weight: 700; text-underline-offset: 4px; }
+  @media (max-width: 900px) {
+    .head, .body { grid-template-columns: 1fr; }
+    .links { position: static; }
+    .gallery__grid { grid-template-columns: 1fr; }
   }
+  @media (max-width: 480px) { .meta { grid-template-columns: 1fr; } }
 </style>

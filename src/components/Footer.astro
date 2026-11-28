@@ -2,35 +2,31 @@
 const nam = new Date().getFullYear();
 ---
 <footer class="footer">
-  <div class="footer__pic tint">
-    <img class="photo" src="/anh/p407.jpg" alt="Hai bàn tay châm que pháo hoa, tia lửa toả sáng trong bóng tối" width="1200" height="1500" loading="lazy" />
-  </div>
-  <div class="footer__body">
-    <p class="footer__name rise">quyền</p>
-    <nav aria-label="Chân trang">
-      <ul class="footer__menu">
-        <li class="rise"><a href="/">Trang chủ</a></li>
-        <li class="rise"><a href="/du-an">Dự án</a></li>
-        <li class="rise"><a href="/gioi-thieu">Giới thiệu</a></li>
-        <li class="rise"><a href="/gioi-thieu#kinh-nghiem">Kinh nghiệm</a></li>
-        <li class="rise"><a href="/lien-he">Liên hệ</a></li>
-      </ul>
-    </nav>
-    <div class="footer__info rise">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__cta">Có dự án mới? Nhắn tôi nhé.</p>
       <div>
         <h2>Liên hệ</h2>
-        <p><a href="mailto:phanquyen2810@gmail.com">phanquyen2810@gmail.com</a></p>
-        <p><a href="tel:+84332231244">0332 231 244</a></p>
+        <ul>
+          <li><a href="mailto:phanquyen2810@gmail.com">phanquyen2810@gmail.com</a></li>
+          <li><a href="tel:+84332231244">0332 231 244</a></li>
+          <li>TP. Hồ Chí Minh</li>
+        </ul>
       </div>
-      <div>
-        <h2>Nơi làm việc</h2>
-        <p>TP. Hồ Chí Minh</p>
-        <p>Nhận việc từ xa</p>
-      </div>
+      <nav aria-label="Chân trang">
+        <h2>Trang</h2>
+        <ul>
+          <li><a href="/">Trang chủ</a></li>
+          <li><a href="/du-an">Dự án</a></li>
+          <li><a href="/gioi-thieu">Kinh nghiệm</a></li>
+          <li><a href="/lien-he">Liên hệ</a></li>
+        </ul>
+      </nav>
     </div>
+    <p class="footer__name" aria-hidden="true">Quốc Quyền<span>.</span></p>
     <div class="footer__legal">
       <span>© {nam} Phan Nguyễn Quốc Quyền</span>
-      <span>Ảnh minh hoạ: Kelley Bozarth, Drew Patrick Miller, Kristian Karlsson, Karl Fredrickson, Todd Quackenbush, Maja Petric (Unsplash)</span>
+      <span>Ảnh chụp sản phẩm thuộc các dự án tôi tham gia tại SAN</span>
     </div>
   </div>
 </footer>

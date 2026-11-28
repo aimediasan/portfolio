@@ -5,20 +5,18 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description?: string;
-  bar?: boolean;
   image?: string;
 }
 const {
   title,
-  description = 'Phan Nguyễn Quốc Quyền: Marketing & AI Engineer ở TP. Hồ Chí Minh. Content, quảng cáo, video, web và app, tối ưu công việc bằng AI.',
-  bar = true,
-  image = '/anh/p304.jpg',
+  description = 'Phan Nguyễn Quốc Quyền, Marketing & AI Engineer ở TP. Hồ Chí Minh: quản trị fanpage, quay dựng video, xây website, CRM và công cụ AI.',
+  image = '/anh/web-sancareacademy.webp',
 } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
+  { href: '/#gioi-thieu', label: 'Giới thiệu' },
   { href: '/du-an', label: 'Dự án' },
-  { href: '/gioi-thieu', label: 'Giới thiệu' },
-  { href: '/gioi-thieu#kinh-nghiem', label: 'Kinh nghiệm' },
+  { href: '/gioi-thieu', label: 'Kinh nghiệm' },
 ];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -34,18 +32,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:description" content={description} />
   <meta property="og:image" content={new URL(image, Astro.site)} />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#3d0012" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;1,400&family=Playfair+Display:wght@400&display=swap&subset=vietnamese" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script is:inline>document.documentElement.classList.add('js')</script>
 </head>
 <body>
   <a class="skip" href="#noi-dung">Bỏ qua, đến nội dung</a>
-  {bar && (
-    <header class="bar">
-      <a class="wordmark" href="/" aria-label="Trang chủ, Quốc Quyền">quyền</a>
+  <header class="bar">
+    <div class="wrap bar__in">
+      <a class="wordmark" href="/"><span class="wordmark__dot" aria-hidden="true"></span>Quốc Quyền</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-chinh">Menu</button>
       <nav class="nav" id="nav-chinh" aria-label="Chính">
         {links.map((l) => (
@@ -53,8 +52,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         ))}
         <a class="btn" href="/lien-he">Liên hệ</a>
       </nav>
-    </header>
-  )}
+    </div>
+  </header>
   <main id="noi-dung">
     <slot />
   </main>
@@ -62,16 +61,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <script>
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }, { rootMargin: '0px 0px -8% 0px' });
+    }, { rootMargin: '0px 0px -6% 0px' });
     document.querySelectorAll('.rise').forEach((el) => io.observe(el));
 
-    const btn = document.querySelector<HTMLButtonElement>('.bar .menu-btn');
+    const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
     const nav = document.getElementById('nav-chinh');
-    btn?.addEventListener('click', () => {
-      const open = nav!.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(open));
-      btn.textContent = open ? 'Đóng' : 'Menu';
-    });
+    const setOpen = (open: boolean) => {
+      nav!.classList.toggle('open', open);
+      btn!.setAttribute('aria-expanded', String(open));
+      btn!.textContent = open ? 'Đóng' : 'Menu';
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    btn?.addEventListener('click', () => setOpen(!nav!.classList.contains('open')));
+    nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav?.classList.contains('open')) setOpen(false); });
   </script>
 </body>
 </html>
