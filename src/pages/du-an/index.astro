@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const duAn = (await getCollection('du-an')).sort((a, b) => a.data.thu_tu - b.data.thu_tu);
+---
+<Base title="Dự án · Phan Nguyễn Quốc Quyền" description="Các dự án marketing, nội dung, web và app của Phan Nguyễn Quốc Quyền.">
+  <div class="split">
+    <div class="split__pic">
+      {duAn.map((d, i) => (
+        <figure class="tint" data-i={i} data-on={i === 0 ? '' : undefined}>
+          <img class="photo" src={d.data.anh} alt={d.data.anh_alt} width="1200" height="1500" loading={i === 0 ? 'eager' : 'lazy'} />
+        </figure>
+      ))}
+    </div>
+    <div class="split__col">
+      <h1 class="rise">Dự án</h1>
+      <p class="lead rise" style="--i:1">Những nơi tôi đã làm marketing, nội dung, kỹ thuật và kinh doanh, xếp từ mới đến cũ.</p>
+      <ul class="list">
+        {duAn.map((d, i) => (
+          <li class="rise" style={`--i:${i + 2}`}>
+            <a href={`/du-an/${d.id}`} data-i={i}>
+              <h2>{d.data.ten}</h2>
+              <p class="list__meta">{d.data.vai_tro} · {d.data.nam}</p>
+              <p>{d.data.mo_ta}</p>
+              <p class="list__tags">{d.data.linh_vuc.join(', ')}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="more rise">Các dự án khác đang được cập nhật.</p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const figs = [...document.querySelectorAll<HTMLElement>('.split__pic figure')];
+  const show = (i: number) => figs.forEach((f, k) => f.toggleAttribute('data-on', k === i));
+  document.querySelectorAll<HTMLAnchorElement>('.list a').forEach((a) => {
+    const i = Number(a.dataset.i);
+    a.addEventListener('mouseenter', () => show(i));
+    a.addEventListener('focus', () => show(i));
+  });
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) show(Number((e.target as HTMLElement).dataset.i));
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  document.querySelectorAll('.list a').forEach((a) => io.observe(a));
+</script>
+
+<style>
+  .split { display: grid; grid-template-columns: 45% 1fr; gap: clamp(32px, 6vw, 96px); padding: 0 var(--m); }
+  .split__pic { position: sticky; top: var(--m); height: calc(100svh - var(--m) * 2); }
+  .split__pic figure { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .7s var(--ease); }
+  .split__pic figure[data-on] { opacity: 1; }
+  .split__col { padding: 40px 0 var(--gap-section); max-width: 640px; }
+  h1 { font-size: clamp(64px, 9vw, 150px); line-height: .9; color: var(--paper); }
+  .lead { font-size: var(--step-lead); line-height: 1.4; margin-top: 32px; max-width: 32ch; }
+  .list { list-style: none; margin: 96px 0 0; padding: 0; display: grid; gap: 56px; }
+  .list a { display: grid; gap: 8px; padding: 28px 24px; text-decoration: none; transition: background-color .3s, transform .3s var(--ease); }
+  .list a:hover, .list a:focus-visible { background: var(--surface); transform: translateX(8px); }
+  .list h2 { font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem); color: var(--paper); }
+  .list__meta { color: var(--ink); font-weight: 500; }
+  .list__tags { color: var(--muted); font-size: 16px; }
+  .more { margin-top: 64px; color: var(--muted); padding-inline: 24px; }
+  @media (max-width: 760px) {
+    .split { grid-template-columns: 1fr; gap: 0; }
+    .split__pic { position: relative; top: 0; height: 52svh; order: 2; margin-top: 32px; }
+    .split__col { display: contents; }
+    h1 { order: 0; padding-top: 16px; font-size: 22vw; }
+    .lead { order: 1; }
+    .list { order: 3; margin-top: 48px; }
+    .list a { padding: 24px 0; }
+    .list a:hover { transform: none; }
+    .more { order: 4; padding: 0 0 96px; }
+  }
+</style>

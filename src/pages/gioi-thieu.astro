@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+
+const kinhNghiem = [
+  { nam: '2025 – 2026', vai: 'Marketing & AI Engineer', noi: 'Công ty Cổ phần Công nghệ & Dịch vụ SANTEK', viec: 'SEO, quảng cáo, mạng xã hội, làm web và app, tối ưu công việc bằng AI.' },
+  { nam: '2025', vai: 'Social Media (remote)', noi: 'Công ty TNHH Tư vấn & Đầu tư CM', viec: 'Nhân viên Media trong dự án SanPro.' },
+  { nam: '2025', vai: 'Co-Founder', noi: 'Cá Bướng 2Hand', viec: 'Shop quần áo và phụ kiện 2hand tại TP.HCM.' },
+  { nam: '2022 – 2025', vai: 'Nhân viên bảo trì', noi: 'Công ty TNHH Công nghệ & Dịch vụ Nhất Tín', viec: 'Bảo trì máy móc các trạm khí thải, trạm nước thải.' },
+];
+const kyNang = ['Chạy Ads', 'Viết content', 'Edit video', 'Thành thạo Canva', 'Sử dụng AI thành thạo', 'Lên kế hoạch', 'Quản lý thời gian', 'Làm việc nhóm', 'Tin học văn phòng'];
+const tuDanhGia = [
+  { ten: 'Content', so: 94 },
+  { ten: 'Edit', so: 86 },
+  { ten: 'Design', so: 84 },
+];
+const soThich = ['Sáng tạo', 'Ca hát', 'Viết nhạc', 'Xe cộ', 'Đồ công nghệ'];
+---
+<Base title="Giới thiệu · Phan Nguyễn Quốc Quyền" description="Kinh nghiệm, học vấn và kỹ năng của Phan Nguyễn Quốc Quyền.">
+  <section class="top">
+    <div class="top__text">
+      <h1 class="rise">Phan Nguyễn Quốc Quyền</h1>
+      <p class="lead rise" style="--i:1">Marketing &amp; AI Engineer ở TP. Hồ Chí Minh, sinh viên Thương mại điện tử. Tôi muốn làm vững mọi mảng của marketing và dùng ngay điều đã học vào việc thật.</p>
+      <a class="btn rise" style="--i:2" href="/lien-he">Liên hệ với tôi</a>
+    </div>
+    <figure class="top__pic tint rise" style="--i:1">
+      <img class="photo" src="/anh/p319.jpg" alt="Hai bàn tay cầm máy ảnh rangefinder cũ" width="1200" height="1500" />
+    </figure>
+  </section>
+
+  <section class="exp" id="kinh-nghiem" aria-labelledby="kn-h">
+    <h2 id="kn-h" class="rise">Kinh nghiệm</h2>
+    <ol class="exp__list">
+      {kinhNghiem.map((k, i) => (
+        <li class="rise" style={`--i:${i}`}>
+          <p class="exp__year">{k.nam}</p>
+          <div>
+            <h3>{k.vai}</h3>
+            <p class="exp__where">{k.noi}</p>
+            <p>{k.viec}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="edu" aria-labelledby="hv-h">
+    <div class="edu__text">
+      <h2 id="hv-h" class="rise">Học vấn</h2>
+      <p class="edu__school rise" style="--i:1">Trường Đại học Nguyễn Tất Thành</p>
+      <p class="rise" style="--i:2">Ngành Thương mại điện tử, 10/2022 đến 10/2026</p>
+    </div>
+    <p class="edu__gpa rise" style="--i:2"><span class="edu__num">3.28</span><span>GPA</span></p>
+  </section>
+
+  <section class="skills" aria-labelledby="kyn-h">
+    <h2 id="kyn-h" class="rise">Kỹ năng</h2>
+    <div class="skills__grid">
+      <ul class="skills__list rise" style="--i:1">
+        {kyNang.map((k) => <li>{k}</li>)}
+      </ul>
+      <div class="skills__self rise" style="--i:2">
+        <p class="skills__note">Tự đánh giá, trên thang 100</p>
+        {tuDanhGia.map((t) => (
+          <div class="meter">
+            <span class="meter__label">{t.ten}</span>
+            <span class="meter__bar" aria-hidden="true"><span style={`--v:${t.so}%`}></span></span>
+            <span class="meter__num">{t.so}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="hobby" aria-labelledby="st-h">
+    <figure class="hobby__pic tint">
+      <img class="photo" src="/anh/p1060.jpg" alt="Ấm rót nước nóng qua phễu pha cà phê trên quầy tối màu" width="1200" height="1500" loading="lazy" />
+    </figure>
+    <div>
+      <h2 id="st-h" class="rise">Ngoài giờ làm</h2>
+      <ul class="hobby__list rise" style="--i:1">
+        {soThich.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .top { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 96px); padding: 24px var(--m) 0; align-items: end; }
+  .top__text { padding-bottom: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+  h1 { font-size: clamp(52px, 6.4vw, 112px); line-height: .92; color: var(--paper); }
+  .lead { font-size: var(--step-lead); line-height: 1.4; max-width: 32ch; }
+  .top__pic { margin: 0; aspect-ratio: 4 / 5; max-height: 82svh; width: 100%; }
+
+  h2 { font-size: var(--step-head); color: var(--paper); }
+
+  .exp { padding: var(--gap-section) var(--m) 0; display: grid; grid-template-columns: 1fr 2fr; gap: 32px; }
+  .exp__list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .exp__list li { display: grid; grid-template-columns: 11rem 1fr; gap: 24px; padding: 32px 24px; }
+  .exp__list li:nth-child(odd) { background: var(--surface); }
+  .exp__year { font-family: var(--f-display); font-size: var(--step-lead); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .exp h3 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem); color: var(--paper); }
+  .exp__where { color: var(--ink); font-weight: 500; margin: 10px 0 6px; }
+
+  .edu { margin: var(--gap-section) var(--m) 0; padding: clamp(40px, 6vw, 96px); background: var(--ink); color: var(--bg); display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+  .edu h2 { color: var(--bg); }
+  .edu__school { font-family: var(--f-display); font-size: var(--step-lead); margin: 24px 0 8px; }
+  .edu__gpa { display: grid; justify-items: end; font-weight: 500; }
+  .edu__num { font-family: var(--f-display); font-size: clamp(96px, 14vw, 220px); line-height: .85; letter-spacing: -0.03em; font-weight: 400; }
+
+  .skills { padding: var(--gap-section) var(--m) 0; }
+  .skills__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); margin-top: 48px; }
+  .skills__list { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; font-size: var(--step-lead); line-height: 1.3; }
+  .skills__list li { break-inside: avoid; padding: 10px 0; color: var(--paper); }
+  .skills__note { color: var(--muted); margin-bottom: 24px; }
+  .meter { display: grid; grid-template-columns: 6rem 1fr 3.5rem; align-items: center; gap: 16px; padding: 14px 0; }
+  .meter__label { font-family: var(--f-display); font-size: var(--step-lead); }
+  .meter__bar { height: 14px; background: var(--surface-2); position: relative; overflow: hidden; }
+  .meter__bar span { position: absolute; inset: 0 auto 0 0; width: var(--v); background: var(--ink); transform-origin: left; }
+  .js .rise .meter__bar span { transform: scaleX(0); transition: transform 1.2s var(--ease) .3s; }
+  .js .rise.in .meter__bar span { transform: scaleX(1); }
+  .meter__num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; color: var(--paper); }
+
+  .hobby { padding: var(--gap-section) var(--m); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .hobby__pic { margin: 0; aspect-ratio: 4 / 5; max-height: 80svh; }
+  .hobby__list { list-style: none; margin: 32px 0 0; padding: 0; font-family: var(--f-display); font-size: clamp(2.25rem, 1.6rem + 2.6vw, 4rem); line-height: 1.15; color: var(--ink); }
+
+  @media (max-width: 760px) {
+    .top, .exp, .skills__grid, .hobby { grid-template-columns: 1fr; }
+    .top__pic { aspect-ratio: 4 / 3; }
+    .exp__list li { grid-template-columns: 1fr; gap: 8px; padding: 24px 16px; }
+    .edu { margin-inline: 0; padding: 48px var(--m); }
+    .edu__gpa { justify-items: start; }
+    .skills__list { columns: 1; }
+    .hobby__pic { aspect-ratio: 4 / 3; }
+  }
+</style>

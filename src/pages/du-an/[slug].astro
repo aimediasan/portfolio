@@ -1,0 +1,60 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('du-an')).sort((a, b) => a.data.thu_tu - b.data.thu_tu);
+  return all.map((d, i) => ({ params: { slug: d.id }, props: { d, next: all[(i + 1) % all.length] } }));
+}
+const { d, next } = Astro.props;
+const { Content } = await render(d);
+---
+<Base title={`${d.data.ten} · Phan Nguyễn Quốc Quyền`} description={d.data.mo_ta} image={d.data.anh}>
+  <article class="split">
+    <figure class="split__pic tint">
+      <img class="photo" src={d.data.anh} alt={d.data.anh_alt} width="1200" height="1500" />
+    </figure>
+    <div class="split__col">
+      <h1 class="rise">{d.data.ten}</h1>
+      <p class="lead rise" style="--i:1">{d.data.mo_ta}</p>
+      <dl class="meta rise" style="--i:2">
+        <div><dt>Vai trò</dt><dd>{d.data.vai_tro}</dd></div>
+        <div><dt>Thời gian</dt><dd>{d.data.nam}</dd></div>
+        <div><dt>Đơn vị</dt><dd>{d.data.don_vi}</dd></div>
+        <div><dt>Lĩnh vực</dt><dd>{d.data.linh_vuc.join(', ')}</dd></div>
+      </dl>
+      {d.data.lien_ket && <a class="btn rise" href={d.data.lien_ket} rel="noopener">Xem trang dự án</a>}
+      <div class="prose rise" style="--i:3"><Content /></div>
+      <a class="next" href={`/du-an/${next.id}`}>
+        <strong>{next.data.ten}</strong>
+        <span>Dự án tiếp theo</span>
+      </a>
+      <a class="back" href="/du-an">Xem tất cả dự án</a>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .split { display: grid; grid-template-columns: 45% 1fr; gap: clamp(32px, 6vw, 96px); padding: 0 var(--m); }
+  .split__pic { position: sticky; top: var(--m); height: calc(100svh - var(--m) * 2); margin: 0; }
+  .split__col { padding: 24px 0 var(--gap-section); max-width: 640px; }
+  .split__col > h1 { margin-top: 24px; }
+  .back { display: inline-block; font-size: 15px; color: var(--muted); text-underline-offset: 4px; margin-top: 32px; }
+  .back:hover { color: var(--ink); }
+  h1 { font-size: clamp(48px, 5.6vw, 96px); line-height: .95; color: var(--paper); }
+  .lead { font-size: var(--step-lead); line-height: 1.4; margin-top: 28px; max-width: 32ch; }
+  .meta { margin: 48px 0; display: grid; }
+  .meta div { display: grid; grid-template-columns: 8rem 1fr; gap: 16px; padding: 14px 18px; }
+  .meta div:nth-child(odd) { background: var(--surface); }
+  .meta dt { color: var(--muted); }
+  .meta dd { margin: 0; }
+  .next { display: grid; gap: 8px; margin-top: 120px; padding: 32px; background: var(--ink); color: var(--bg); text-decoration: none; transition: transform .3s var(--ease); }
+  .next:hover { transform: translateY(-4px); }
+  .next strong { font-family: var(--f-display); font-weight: 400; font-size: clamp(2rem, 1.5rem + 2vw, 3rem); line-height: 1; }
+  @media (max-width: 1000px) {
+    .split { grid-template-columns: 1fr; gap: 0; }
+    .split__pic { position: relative; top: 0; height: 56svh; }
+    .split__col { padding-top: 24px; }
+    .meta div { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>

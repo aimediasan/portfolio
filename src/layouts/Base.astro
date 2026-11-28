@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  bar?: boolean;
+  image?: string;
+}
+const {
+  title,
+  description = 'Phan Nguyễn Quốc Quyền: Marketing & AI Engineer ở TP. Hồ Chí Minh. Content, quảng cáo, video, web và app, tối ưu công việc bằng AI.',
+  bar = true,
+  image = '/anh/p304.jpg',
+} = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: '/du-an', label: 'Dự án' },
+  { href: '/gioi-thieu', label: 'Giới thiệu' },
+  { href: '/gioi-thieu#kinh-nghiem', label: 'Kinh nghiệm' },
+];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL(image, Astro.site)} />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#3d0012" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;1,400&family=Playfair+Display:wght@400&display=swap&subset=vietnamese" rel="stylesheet" />
+  <script is:inline>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Bỏ qua, đến nội dung</a>
+  {bar && (
+    <header class="bar">
+      <a class="wordmark" href="/" aria-label="Trang chủ, Quốc Quyền">quyền</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-chinh">Menu</button>
+      <nav class="nav" id="nav-chinh" aria-label="Chính">
+        {links.map((l) => (
+          <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+        ))}
+        <a class="btn" href="/lien-he">Liên hệ</a>
+      </nav>
+    </header>
+  )}
+  <main id="noi-dung">
+    <slot />
+  </main>
+  <Footer />
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rise').forEach((el) => io.observe(el));
+
+    const btn = document.querySelector<HTMLButtonElement>('.bar .menu-btn');
+    const nav = document.getElementById('nav-chinh');
+    btn?.addEventListener('click', () => {
+      const open = nav!.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Đóng' : 'Menu';
+    });
+  </script>
+</body>
+</html>
