@@ -302,7 +302,6 @@ const ten2 = 'Quốc Quyền';
     });
     el.append(sr, vis);
     const toY = (r: HTMLElement) => -(Number(r.dataset.to) / 30) * 100;
-    if (reduce) { reels.forEach((r) => gsap.set(r, { yPercent: toY(r) })); return; }
     gsap.to(reels, {
       yPercent: (i: number) => toY(reels[i]), duration: 2.2, ease: 'power4.out', stagger: 0.12,
       scrollTrigger: { trigger: el, start: 'top 90%', once: true },

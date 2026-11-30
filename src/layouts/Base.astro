@@ -89,7 +89,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         const dec = Number(el.dataset.dec || 0);
         const pre = el.dataset.prefix || '';
         const suf = el.dataset.suffix || '';
-        if (reduce) { el.textContent = pre + fmt(end, dec) + suf; continue; }
         const t0 = performance.now(), dur = 1600;
         const tick = (t: number) => {
           const p = Math.min(1, (t - t0) / dur);
