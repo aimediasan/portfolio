@@ -17,7 +17,7 @@ const soThich = ['Sáng tạo', 'Ca hát', 'Viết nhạc', 'Xe cộ', 'Đồ c�
     <div>
       <h1 class="rise">Kinh nghiệm và kỹ năng</h1>
       <p class="lead rise" style="--i:1">Thành thạo các mảng của Marketing, vững kinh nghiệm thực hành, và luôn muốn học thêm để tạo giá trị cho khách hàng và doanh nghiệp.</p>
-      <a class="btn rise" style="--i:2" href="/lien-he">Liên hệ với tôi</a>
+      <a class="btn rise" style="--i:2" href="/lien-he">Liên hệ với em</a>
     </div>
     <ChanDung class="top__pic rise" eager />
   </section>
@@ -69,7 +69,7 @@ const soThich = ['Sáng tạo', 'Ca hát', 'Viết nhạc', 'Xe cộ', 'Đồ c�
   <section class="wrap sec hobby" aria-labelledby="st-h">
     <h2 id="st-h" class="h2 rise">Ngoài giờ làm</h2>
     <ul class="rise" style="--i:1">{soThich.map((s) => <li>{s}</li>)}</ul>
-    <p class="rise" style="--i:2">Tôi hát và viết nhạc ở trang <a href="/du-an/cua-hang-tien-suy">Cửa Hàng Tiện “Suy”</a>.</p>
+    <p class="rise" style="--i:2">Em hát và viết nhạc ở trang <a href="/du-an/cua-hang-tien-suy">Cửa Hàng Tiện “Suy”</a>.</p>
   </section>
 </Base>
 
@@ -82,13 +82,13 @@ const soThich = ['Sáng tạo', 'Ca hát', 'Viết nhạc', 'Xe cộ', 'Đồ c�
 
   .exp { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .exp > li { display: grid; grid-template-columns: 11rem 1fr; gap: 12px 32px; padding: clamp(24px, 3vw, 40px); background: var(--surface); border-radius: var(--r); }
-  .exp__nam { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .exp__nam { color: var(--accent-text); font-weight: 700; font-variant-numeric: tabular-nums; }
   .exp h3 { font-size: var(--step-h3); }
   .exp__noi { font-weight: 600; margin: 6px 0 12px; color: var(--muted); }
   .exp ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
-  .exp ul li::marker { color: var(--accent); }
+  .exp ul li::marker { color: var(--accent-text); }
 
-  .edu { background: var(--accent); color: #fff; border-radius: var(--r); padding: clamp(32px, 6vw, 88px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px; }
+  .edu { background: var(--brand); color: #fff; border-radius: var(--r); padding: clamp(32px, 6vw, 88px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px; }
   .edu h2 { font-size: var(--step-head); }
   .edu__school { font-size: var(--step-h3); font-weight: 700; margin: 20px 0 6px; letter-spacing: -0.02em; }
   .edu__gpa { display: grid; justify-items: end; font-weight: 700; }
@@ -101,16 +101,16 @@ const soThich = ['Sáng tạo', 'Ca hát', 'Viết nhạc', 'Xe cộ', 'Đồ c�
   .skills__self h3 { font-size: var(--step-h3); margin-bottom: 16px; }
   .meter { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 14px 0; }
   .meter__label { font-weight: 700; }
-  .meter__num { font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .meter__num { font-weight: 800; color: var(--accent-text); font-variant-numeric: tabular-nums; }
   .meter__bar { grid-column: 1 / -1; height: 10px; background: var(--surface-2); border-radius: 99px; overflow: hidden; position: relative; }
   .meter__bar span { position: absolute; inset: 0 auto 0 0; width: var(--v); background: var(--accent); border-radius: 99px; transform-origin: left; }
   .js .rise .meter__bar span { transform: scaleX(0); transition: transform 1.2s var(--ease) .3s; }
   .js .rise.in .meter__bar span { transform: scaleX(1); }
 
   .hobby ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: clamp(2rem, 1.2rem + 3vw, 4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; }
-  .hobby ul li:nth-child(odd) { color: var(--accent); }
+  .hobby ul li:nth-child(odd) { color: var(--accent-text); }
   .hobby p { margin-top: 32px; font-size: var(--step-lead); }
-  .hobby a { color: var(--accent); font-weight: 700; text-underline-offset: 4px; }
+  .hobby a { color: var(--accent-text); font-weight: 700; text-underline-offset: 4px; }
 
   @media (max-width: 900px) {
     .top, .skills { grid-template-columns: 1fr; }

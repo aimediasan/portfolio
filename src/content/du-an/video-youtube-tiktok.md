@@ -25,9 +25,9 @@ anh_phu:
   - { src: "/anh/yt-studio-ctv.webp", alt: "YouTube Studio kênh tuyển dụng CTV, 2.698 người đăng ký", chu_thich: "Kênh tuyển dụng CTV" }
 ---
 
-Tôi là người trực tiếp cầm máy và dựng video cho các kênh của SAN: từ MV âm nhạc "Rap with SAN", phóng sự lớp học, tiểu phẩm ngắn trên TikTok, tới video tuyển dụng.
+Em là người trực tiếp cầm máy và dựng video cho các kênh của SAN: từ MV âm nhạc "Rap with SAN", phóng sự lớp học, tiểu phẩm ngắn trên TikTok, tới video tuyển dụng.
 
-## Tôi đã làm
+## Em đã làm
 
 - **Quay và dựng** MV, video dài và Shorts cho 3 kênh YouTube.
 - **Video ngắn TikTok** cho kênh SAN OFFICIAL, nhiều video vượt 100 nghìn lượt xem.

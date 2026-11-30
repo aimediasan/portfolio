@@ -28,7 +28,7 @@ anh_phu:
 
 Mỗi fanpage phục vụ một dịch vụ và một nhóm người xem khác nhau: gia đình cần người chăm sóc, người muốn học nghề, ứng viên cộng tác viên, khách cần giúp việc hoặc massage.
 
-## Tôi đã làm
+## Em đã làm
 
 - **Social Media:** lên lịch và đăng bài, trả lời, theo dõi hiệu quả từng page.
 - **Marketing Content:** viết bài, ý tưởng minigame, nội dung theo mùa và sự kiện.

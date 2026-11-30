@@ -1,16 +1,19 @@
 ---
+import { lienHe } from '../data/lien-he';
 const nam = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="wrap">
     <div class="footer__top">
-      <p class="footer__cta">Có dự án mới? Nhắn tôi nhé.</p>
+      <p class="footer__cta">Sẵn sàng cho cơ hội mới.</p>
       <div>
         <h2>Liên hệ</h2>
         <ul>
-          <li><a href="mailto:phanquyen2810@gmail.com">phanquyen2810@gmail.com</a></li>
-          <li><a href="tel:+84332231244">0332 231 244</a></li>
-          <li>TP. Hồ Chí Minh</li>
+          <li><a href={`mailto:${lienHe.email}`}>{lienHe.email}</a></li>
+          <li><a href={`tel:${lienHe.dienThoaiQuocTe}`}>{lienHe.dienThoai}</a></li>
+          {lienHe.mangXaHoi.map((m) => (
+            <li><a href={m.url} target="_blank" rel="noopener me">{m.ten}</a></li>
+          ))}
         </ul>
       </div>
       <nav aria-label="Chân trang">
@@ -26,7 +29,7 @@ const nam = new Date().getFullYear();
     <p class="footer__name" aria-hidden="true">Quốc Quyền<span>.</span></p>
     <div class="footer__legal">
       <span>© {nam} Phan Nguyễn Quốc Quyền</span>
-      <span>Ảnh chụp sản phẩm thuộc các dự án tôi tham gia tại SAN</span>
+      <span>Ảnh chụp sản phẩm thuộc các dự án em tham gia tại SAN</span>
     </div>
   </div>
 </footer>

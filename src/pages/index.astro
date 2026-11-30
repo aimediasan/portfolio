@@ -10,20 +10,20 @@ const noiBat = ['san-crm', 'san-care-academy-web', 'san-me-va-be', 'fanpage-san'
   .filter(Boolean);
 
 const soLieu = [
-  { so: '5', nhan: 'fanpage SAN tôi quản trị nội dung, hình ảnh và video' },
-  { so: '139,8K', nhan: 'lượt thích trên kênh TikTok SAN OFFICIAL tôi quay dựng' },
+  { so: '5', nhan: 'fanpage SAN em quản trị nội dung, hình ảnh và video' },
+  { so: '139,8K', nhan: 'lượt thích trên kênh TikTok SAN OFFICIAL do em quay dựng' },
   { so: '10,9K', nhan: 'người đăng ký kênh YouTube Thế Giới Người Già TV' },
-  { so: '4', nhan: 'website và web app tôi xây dựng hoặc nâng cấp' },
+  { so: '709', nhan: 'lần cập nhật mã cho SAN CRM, hệ thống đang chạy thật' },
 ];
 
 const viecLam = [
-  { ten: 'Quản trị fanpage', mo_ta: 'Social Media, Marketing Content và thiết kế hình ảnh cho 5 fanpage của SAN.', href: '/du-an/fanpage-san' },
-  { ten: 'Quay và dựng video', mo_ta: 'MV, phóng sự, Shorts và TikTok cho 3 kênh YouTube, kênh TikTok và các page.', href: '/du-an/video-youtube-tiktok' },
-  { ten: 'Phát triển CRM', mo_ta: 'Hệ thống chăm sóc khách hàng nội bộ: task, khách hàng 360, ticket, đơn hàng, chatbot AI.', href: '/du-an/san-crm' },
-  { ten: 'Xây dựng website', mo_ta: 'Tự tay làm 100% website SAN Care Academy và SAN Mẹ và Bé.', href: '/du-an/san-care-academy-web' },
-  { ten: 'Nâng cấp website', mo_ta: 'Sửa đổi, nâng cấp sancareacademy.com và sanpro.vn.', href: '/du-an/sanpro-vn' },
+  { ten: 'Quản trị fanpage', mo_ta: 'Phụ trách Social Media, Marketing Content và thiết kế hình ảnh cho 5 fanpage của SAN.', href: '/du-an/fanpage-san' },
+  { ten: 'Quay và dựng video', mo_ta: 'Trực tiếp quay, dựng MV, phóng sự, Shorts và TikTok cho 3 kênh YouTube, kênh TikTok và các page.', href: '/du-an/video-youtube-tiktok' },
+  { ten: 'Phát triển CRM', mo_ta: 'Phát triển hệ thống chăm sóc khách hàng nội bộ: task, khách hàng 360, ticket, đơn hàng, chatbot AI.', href: '/du-an/san-crm' },
+  { ten: 'Xây dựng website', mo_ta: 'Tự xây dựng 100% website SAN Care Academy và SAN Mẹ và Bé.', href: '/du-an/san-care-academy-web' },
+  { ten: 'Nâng cấp website', mo_ta: 'Sửa đổi, nâng cấp sancareacademy.com và sanpro.vn theo nhu cầu kinh doanh.', href: '/du-an/sanpro-vn' },
   { ten: 'Viết bài chuẩn SEO', mo_ta: 'Viết, đăng và chỉnh sửa bài trực tiếp trên sancareacademy.com và sanpro.vn.', href: '/du-an/sanpro-vn' },
-  { ten: 'Công cụ AI cho team', mo_ta: 'Xây tool AI bổ trợ công việc, giúp cả đội hoàn thành việc nhanh hơn.', href: '/du-an/cong-cu-ai' },
+  { ten: 'Công cụ AI cho team', mo_ta: 'Xây công cụ AI hỗ trợ công việc, giúp cả đội hoàn thành việc nhanh hơn.', href: '/du-an/cong-cu-ai' },
 ];
 
 const kinhNghiem = [
@@ -39,12 +39,12 @@ const kinhNghiem = [
     <div class="hero__text">
       <h1 id="ten" class="hero__name rise">Phan Nguyễn<br />Quốc Quyền</h1>
       <p class="hero__role rise" style="--i:1">Marketing &amp; AI Engineer tại SAN</p>
-      <p class="hero__lead rise" style="--i:2">Tôi quản trị fanpage, quay dựng video, xây website, phát triển CRM và làm công cụ AI cho đội ngũ, tất cả trong một người.</p>
+      <p class="hero__lead rise" style="--i:2">Em học ngành Thương mại điện tử và hiện phụ trách marketing và công nghệ tại SAN: quản trị fanpage, quay dựng video, xây website, phát triển CRM và công cụ AI cho đội ngũ.</p>
       <div class="hero__cta rise" style="--i:3">
         <a class="btn" href="/du-an">Xem dự án
           <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="btn btn--ghost" href="#gioi-thieu">Về tôi</a>
+        <a class="btn btn--ghost" href="#lien-he">Liên hệ</a>
       </div>
     </div>
     <ChanDung class="hero__pic rise" eager />
@@ -64,11 +64,11 @@ const kinhNghiem = [
   <!-- About -->
   <section class="about wrap sec" id="gioi-thieu" aria-labelledby="ve-toi">
     <div class="about__text">
-      <h2 id="ve-toi" class="rise">Về tôi</h2>
-      <p class="about__big rise" style="--i:1">Tôi làm marketing nhưng không dừng ở viết bài. Tôi tự quay, tự dựng, tự làm web và tự xây công cụ để việc chạy nhanh hơn.</p>
-      <p class="rise" style="--i:2">Tôi bắt đầu đi làm bằng nghề bảo trì máy móc ở các trạm khí thải, nước thải. Ba năm ở hiện trường dạy tôi kiểm tra kỹ trước khi tin, và sửa tận gốc thay vì vá tạm.</p>
-      <p class="rise" style="--i:3">Song song với việc học Thương mại điện tử ở Đại học Nguyễn Tất Thành, tôi đồng sáng lập shop 2hand Cá Bướng, rồi làm Social Media cho dự án SanPro. Hiện tôi là Marketing &amp; AI Engineer tại SAN, nơi tôi phụ trách từ fanpage, video, website đến CRM nội bộ.</p>
-      <p class="rise" style="--i:4">Ngoài giờ làm, tôi hát và viết nhạc ở trang <a href="/du-an/cua-hang-tien-suy">Cửa Hàng Tiện “Suy”</a>.</p>
+      <h2 id="ve-toi" class="rise">Giới thiệu</h2>
+      <p class="about__big rise" style="--i:1">Em làm marketing theo kiểu làm trọn: từ ý tưởng, nội dung, hình ảnh, video đến website và công cụ để triển khai.</p>
+      <p class="rise" style="--i:2">Em bắt đầu đi làm bằng nghề bảo trì máy móc ở các trạm khí thải, nước thải. Ba năm làm việc ở hiện trường giúp em có thói quen kiểm tra kỹ, làm việc có trách nhiệm và xử lý vấn đề tận gốc.</p>
+      <p class="rise" style="--i:3">Song song với việc học Thương mại điện tử ở Đại học Nguyễn Tất Thành, em đồng sáng lập shop 2hand Cá Bướng và làm Social Media cho dự án SanPro. Hiện em là Marketing &amp; AI Engineer tại SAN, phụ trách 5 fanpage, 3 kênh YouTube, kênh TikTok, các website và hệ thống CRM nội bộ.</p>
+      <p class="rise" style="--i:4">Em mong muốn tiếp tục phát triển ở vị trí kết hợp marketing và công nghệ, nơi em có thể dùng AI để giúp đội ngũ làm việc nhanh và hiệu quả hơn. Ngoài giờ làm, em hát và viết nhạc ở trang <a href="/du-an/cua-hang-tien-suy">Cửa Hàng Tiện “Suy”</a>.</p>
     </div>
     <dl class="about__facts rise" style="--i:2">
       <div><dt>Đang làm</dt><dd>Marketing &amp; AI Engineer, SANTEK</dd></div>
@@ -83,8 +83,8 @@ const kinhNghiem = [
   <!-- What I do -->
   <section class="sec wrap" aria-labelledby="viec-lam">
     <div class="sec__head">
-      <h2 id="viec-lam" class="rise">Việc tôi làm</h2>
-      <p class="rise" style="--i:1">Bảy mảng việc tôi trực tiếp đảm nhận tại SAN, mỗi mảng dẫn tới sản phẩm thật.</p>
+      <h2 id="viec-lam" class="rise">Năng lực</h2>
+      <p class="rise" style="--i:1">Bảy mảng việc em trực tiếp đảm nhận tại SAN, mỗi mảng đều có sản phẩm thật để anh/chị xem.</p>
     </div>
     <ul class="skills">
       {viecLam.map((v, i) => (
@@ -105,7 +105,7 @@ const kinhNghiem = [
   <section class="sec wrap" aria-labelledby="noi-bat">
     <div class="sec__head">
       <h2 id="noi-bat" class="rise">Dự án nổi bật</h2>
-      <p class="rise" style="--i:1">Ảnh chụp trực tiếp từ sản phẩm. Bấm vào từng dự án để xem chi tiết và đường dẫn.</p>
+      <p class="rise" style="--i:1">Ảnh chụp trực tiếp từ sản phẩm em đã làm. Bấm vào từng dự án để xem chi tiết, số liệu và đường dẫn.</p>
     </div>
     <div class="feat">
       {noiBat.map((d, i) => (
@@ -155,7 +155,7 @@ const kinhNghiem = [
   /* Hero */
   .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; padding-top: clamp(32px, 6vw, 80px); }
   .hero__name { font-size: var(--step-display); letter-spacing: -0.05em; line-height: .95; }
-  .hero__role { margin-top: 28px; font-size: var(--step-h3); font-weight: 700; color: var(--accent); letter-spacing: -0.02em; }
+  .hero__role { margin-top: 28px; font-size: var(--step-h3); font-weight: 700; color: var(--accent-text); letter-spacing: -0.02em; }
   .hero__lead { margin-top: 16px; font-size: var(--step-lead); max-width: 40ch; }
   .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
   .hero :global(.hero__pic) { width: 100%; max-height: 78svh; }
@@ -164,7 +164,7 @@ const kinhNghiem = [
   .stats { margin-top: clamp(56px, 7vw, 104px); }
   .stats ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .stats li { background: var(--surface); padding: clamp(20px, 2.4vw, 36px); border-radius: var(--r); display: grid; gap: 8px; align-content: start; }
-  .stats__so { font-size: clamp(2.5rem, 1.6rem + 3vw, 4.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stats__so { font-size: clamp(2.5rem, 1.6rem + 3vw, 4.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--accent-text); font-variant-numeric: tabular-nums; }
   .stats__nhan { font-size: 16px; line-height: 1.45; }
 
   /* About */
@@ -173,7 +173,7 @@ const kinhNghiem = [
   .about__big { font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; margin: 28px 0 28px; max-width: 30ch; }
   .about__text > p + p { margin-top: 1em; }
   .about__text p:not(.about__big) { max-width: 62ch; }
-  .about__text a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+  .about__text a { color: var(--accent-text); font-weight: 600; text-underline-offset: 3px; }
   .about__facts { margin: 0; display: grid; gap: 0; background: var(--surface); border-radius: var(--r); padding: 8px 0; position: sticky; top: 96px; }
   .about__facts div { padding: 16px clamp(20px, 2.4vw, 32px); display: grid; gap: 2px; }
   .about__facts div + div { padding-top: 0; }
@@ -185,8 +185,8 @@ const kinhNghiem = [
   .skills a { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; padding: clamp(20px, 2.4vw, 32px); background: var(--surface); border-radius: var(--r); text-decoration: none; height: 100%; transition: background-color .25s, color .25s; }
   .skills h3 { font-size: var(--step-h3); }
   .skills p { grid-column: 1; color: var(--muted); transition: color .25s; }
-  .skills__go { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--accent); transition: transform .25s var(--ease); }
-  .skills a:hover, .skills a:focus-visible { background: var(--accent); color: #fff; }
+  .skills__go { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--accent-text); transition: transform .25s var(--ease); }
+  .skills a:hover, .skills a:focus-visible { background: var(--brand); color: #fff; }
   .skills a:hover p, .skills a:focus-visible p { color: #fff; }
   .skills a:hover .skills__go { transform: translateX(4px); }
   .skills li:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -198,25 +198,25 @@ const kinhNghiem = [
   .feat__shot { display: block; background: var(--surface); padding: clamp(12px, 2vw, 28px); border-radius: var(--r); overflow: hidden; }
   .feat__shot img { width: 100%; border-radius: 4px; transition: transform .8s var(--ease); }
   .feat__shot:hover img { transform: scale(1.025); }
-  .feat__meta { color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+  .feat__meta { color: var(--accent-text); font-weight: 600; margin-bottom: 12px; }
   .feat__text h3 { font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem); letter-spacing: -0.035em; font-weight: 800; margin: 0 0 12px; }
   .feat__text h3 a { text-decoration: none; }
-  .feat__text h3 a:hover { color: var(--accent); }
+  .feat__text h3 a:hover { color: var(--accent-text); }
   .feat__status { margin-top: 12px; font-weight: 600; }
   .feat__nums { margin: 24px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .feat__nums div { display: flex; flex-direction: column-reverse; gap: 4px; }
-  .feat__nums dd { margin: 0; font-size: 2.25rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--accent); }
+  .feat__nums dd { margin: 0; font-size: 2.25rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--accent-text); }
   .feat__nums dt { font-size: var(--step-small); color: var(--muted); }
-  .feat__link { display: inline-block; margin-top: 24px; font-weight: 700; color: var(--accent); text-underline-offset: 4px; }
+  .feat__link { display: inline-block; margin-top: 24px; font-weight: 700; color: var(--accent-text); text-underline-offset: 4px; }
   .feat__all { margin-top: clamp(56px, 6vw, 96px); display: flex; justify-content: center; }
 
   /* Experience */
   .exp__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .exp__list li { display: grid; grid-template-columns: 10rem 1.2fr 1fr; gap: 8px 32px; padding: 24px clamp(20px, 2.4vw, 32px); background: var(--surface); border-radius: var(--r); align-items: baseline; }
-  .exp__nam { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .exp__nam { color: var(--accent-text); font-weight: 700; font-variant-numeric: tabular-nums; }
   .exp__vai { font-size: var(--step-h3); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
   .exp__noi { color: var(--muted); }
-  .exp .sec__head a { color: var(--accent); font-weight: 600; text-underline-offset: 4px; }
+  .exp .sec__head a { color: var(--accent-text); font-weight: 600; text-underline-offset: 4px; }
 
   @media (max-width: 980px) {
     .hero { grid-template-columns: 1fr; }

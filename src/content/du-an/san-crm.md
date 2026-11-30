@@ -8,6 +8,11 @@ don_vi: "SAN (Công ty CP Công nghệ & Dịch vụ SANTEK)"
 anh: "/anh/crm-dashboard.webp"
 anh_alt: "Màn hình Dashboard của SAN CRM, các con số đã được làm mờ"
 thu_tu: 1
+so_lieu:
+  - { so: "709", nhan: "lần cập nhật mã từ 08/2026" }
+  - { so: "305", nhan: "migration cơ sở dữ liệu" }
+  - { so: "v77.80", nhan: "phiên bản đang chạy thật" }
+  - { so: "5", nhan: "dịch vụ quản lý trên một hệ thống" }
 lien_ket:
   - { ten: "Trang giới thiệu SAN CRM", url: "https://crm.sanpro.vn/san-crm/gioi-thieu" }
 anh_phu:
@@ -24,8 +29,8 @@ SAN CRM là hệ thống nội bộ để đội ngũ SAN chăm sóc khách hàn
 - **AI & Automation:** Chatbot AI, Tin nhắn mẫu, Thư viện, Kịch bản & Automation.
 - **Báo cáo:** doanh thu, chăm sóc & marketing, khách hàng giá trị, rủi ro, so sánh kỳ, chi phí AI.
 
-## Vai trò của tôi
+## Vai trò của em
 
-Tôi trực tiếp phát triển hệ thống: tìm hiểu cách đội vận hành làm việc, biến quy trình thành màn hình, và đưa AI vào những bước lặp lại.
+Em trực tiếp phát triển hệ thống: tìm hiểu cách đội vận hành làm việc, biến quy trình thành màn hình, và đưa AI vào những bước lặp lại.
 
 Ảnh dashboard đã được làm mờ doanh thu và số lượng khách hàng.

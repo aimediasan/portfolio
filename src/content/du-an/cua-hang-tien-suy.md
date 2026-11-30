@@ -1,6 +1,6 @@
 ---
 ten: "Cửa Hàng Tiện “Suy”"
-mo_ta: "Trang âm nhạc cá nhân: nơi tôi hát và đăng những bài nhạc tự viết."
+mo_ta: "Trang âm nhạc cá nhân: nơi em hát và đăng những bài nhạc tự viết."
 vai_tro: "Ca hát, viết nhạc"
 linh_vuc: ["Âm nhạc", "Dự án cá nhân"]
 nam: "2025 – nay"
@@ -14,4 +14,4 @@ lien_ket:
   - { ten: "Cửa Hàng Tiện “Suy” trên Facebook", url: "https://www.facebook.com/profile.php?id=61582846503742" }
 ---
 
-“Tiện thì ghé cửa hàng suy cùng nhé.” Đây là góc riêng của tôi ngoài công việc: hát, viết nhạc và kể những câu chuyện buồn vui bằng giai điệu.
+“Tiện thì ghé cửa hàng suy cùng nhé.” Đây là góc riêng của em ngoài công việc: hát, viết nhạc và kể những câu chuyện buồn vui bằng giai điệu.

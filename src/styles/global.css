@@ -1,12 +1,14 @@
 :root {
   --bg: #ffffff;
-  --surface: #f2f2f2;
-  --surface-2: #e4e4e4;
-  --ink: #111111;
-  --muted: #4d4d4d;
-  --accent: #d7262e;
-  --accent-dark: #a8161d;
-  --accent-ink: #ffffff;
+  --surface: #f3f5f8;
+  --surface-2: #e5e9f0;
+  --ink: #0f1b2d;
+  --muted: #475467;
+  --accent: #ff6b35;
+  --accent-text: #c2410c;
+  --brand: #13294b;
+  --accent-dark: #ff8a5c;
+  --accent-ink: #0f1b2d;
 
   --f: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
@@ -44,13 +46,13 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; marg
 h3 { letter-spacing: -0.02em; line-height: 1.15; font-weight: 700; }
 p { margin: 0; }
 ::selection { background: var(--accent); color: var(--accent-ink); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
 
 .wrap { width: 100%; max-width: calc(var(--max) + var(--m) * 2); margin-inline: auto; padding-inline: var(--m); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: var(--m); top: 12px; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; background: var(--ink); color: #fff; padding: 10px 16px; z-index: 60; }
 .skip:focus { clip-path: none; width: auto; height: auto; }
-.red { color: var(--accent); }
+.red { color: var(--accent-text); }
 
 /* Buttons: one shape for the whole site */
 .btn {
@@ -108,9 +110,9 @@ p { margin: 0; }
 .prose h2 { font-size: var(--step-h3); letter-spacing: -0.02em; margin: 48px 0 16px; }
 .prose p + p { margin-top: 1em; }
 .prose ul { padding-left: 1.2em; margin: 16px 0 0; display: grid; gap: 10px; }
-.prose li::marker { color: var(--accent); }
+.prose li::marker { color: var(--accent-text); }
 .prose strong { font-weight: 700; }
-.prose a { color: var(--accent); text-underline-offset: 3px; }
+.prose a { color: var(--accent-text); text-underline-offset: 3px; }
 
 /* Footer */
 .footer { background: var(--ink); color: #fff; margin-top: var(--gap-section); padding: clamp(64px, 8vw, 120px) 0 32px; }
