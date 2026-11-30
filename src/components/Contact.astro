@@ -62,6 +62,23 @@ const H = heading;
 
 <script>
   import { lienHe } from '../data/lien-he';
+  function confetti(from: HTMLElement) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = from.getBoundingClientRect();
+    const colors = ['#ff6b35', '#ffc93c', '#0b7d72', '#2f6fe4', '#d63369', '#6b4ae6'];
+    for (let i = 0; i < 60; i++) {
+      const p = document.createElement('span');
+      const size = 6 + Math.random() * 8;
+      Object.assign(p.style, { position: 'fixed', left: `${r.left + r.width / 2}px`, top: `${r.top + r.height / 2}px`, width: `${size}px`, height: `${size * 0.6}px`, background: colors[i % colors.length], borderRadius: '2px', zIndex: '100', pointerEvents: 'none' });
+      document.body.appendChild(p);
+      const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 260;
+      p.animate([
+        { transform: 'translate(0,0) rotate(0)', opacity: 1 },
+        { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d - 120}px) rotate(${Math.random() * 720}deg)`, opacity: 1, offset: 0.7 },
+        { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d + 160}px) rotate(${Math.random() * 900}deg)`, opacity: 0 },
+      ], { duration: 1400 + Math.random() * 700, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => p.remove();
+    }
+  }
   document.querySelectorAll<HTMLFormElement>('.contact__form').forEach((f) => {
     const status = f.querySelector<HTMLElement>('.contact__status')!;
     const btn = f.querySelector<HTMLButtonElement>('button[type=submit]')!;
@@ -98,6 +115,7 @@ const H = heading;
         f.reset();
         status.textContent = 'Đã gửi. Cảm ơn anh/chị, em sẽ phản hồi sớm!';
         status.dataset.kind = 'ok';
+        confetti(btn);
       } catch {
         status.innerHTML = `Chưa gửi được. Anh/chị thử lại hoặc email trực tiếp cho em: <a href="mailto:${lienHe.email}">${lienHe.email}</a>`;
         status.dataset.kind = 'loi';

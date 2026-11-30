@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import { soDem } from '../../lib/so';
 
 export async function getStaticPaths() {
   const all = (await getCollection('du-an')).sort((a, b) => a.data.thu_tu - b.data.thu_tu);
@@ -54,7 +55,7 @@ const url = d.data.lien_ket?.[0]?.url.replace(/^https?:\/\/(www\.)?/, '').replac
       <section class="wrap nums" aria-label="Số liệu">
         <ul>
           {d.data.so_lieu.map((s, i) => (
-            <li class="pop" style={`--i:${i}`} data-tilt="10"><span class="nums__so">{s.so}</span><span>{s.nhan}</span></li>
+            <li class="pop" style={`--i:${i}`} data-tilt="10"><span class="nums__so" {...soDem(s.so)}>{s.so}</span><span>{s.nhan}</span></li>
           ))}
         </ul>
       </section>

@@ -64,6 +64,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </main>
   <Footer />
   <button class="to-top" type="button" aria-label="Lên đầu trang">
+    <svg class="to-top__ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" /></svg>
     <svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 
@@ -107,7 +108,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     const top = document.querySelector<HTMLButtonElement>('.to-top')!;
     const onScroll = () => {
       const h = document.documentElement.scrollHeight - innerHeight;
-      prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+      const pct = h > 0 ? scrollY / h : 0;
+      prog.style.transform = `scaleX(${pct})`;
+      top.style.setProperty('--pct', String(pct));
       bar.classList.toggle('is-scrolled', scrollY > 24);
       top.classList.toggle('is-on', scrollY > innerHeight * 0.9);
     };

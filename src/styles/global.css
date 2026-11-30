@@ -225,3 +225,15 @@ p { margin: 0; }
 .footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 32px; font-size: var(--step-small); color: #b8c4d6; }
 @media (max-width: 860px) { .footer__top { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .footer__name { animation: none; } }
+
+/* Back-to-top progress ring */
+.to-top__ring { position: absolute; inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); transform: rotate(-90deg); pointer-events: none; }
+.to-top__ring circle { fill: none; stroke: var(--orange); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 157; stroke-dashoffset: calc(157 - 157 * var(--pct, 0)); }
+
+/* Elements created by scripts (odometer reels, split heading words) */
+.odo__in { display: inline-flex; align-items: flex-start; }
+.odo__col { display: inline-block; height: 1.08em; overflow: hidden; }
+.odo__reel { display: flex; flex-direction: column; }
+.odo__reel span { display: block; height: 1.08em; line-height: 1.08; }
+.wm { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+.wm__w { display: inline-block; }
