@@ -6,11 +6,14 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  /** Page starts with a dark hero: the bar is transparent with white text until scrolled. */
+  dark?: boolean;
 }
 const {
   title,
   description = 'Phan Nguyễn Quốc Quyền, Marketing & AI Engineer ở TP. Hồ Chí Minh: quản trị fanpage, quay dựng video, xây website, CRM và công cụ AI.',
-  image = '/anh/web-sancareacademy.webp',
+  image = '/anh/chan-dung.webp',
+  dark = false,
 } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
@@ -37,20 +40,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script is:inline>document.documentElement.classList.add('js')</script>
 </head>
 <body>
   <a class="skip" href="#noi-dung">Bỏ qua, đến nội dung</a>
-  <header class="bar">
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <header class={`bar ${dark ? 'bar--dark' : ''}`}>
     <div class="wrap bar__in">
-      <a class="wordmark" href="/"><span class="wordmark__dot" aria-hidden="true"></span>Quốc Quyền</a>
+      <a class="wordmark" href="/"><span class="wordmark__dot" aria-hidden="true">QQ</span>Quốc Quyền</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-chinh">Menu</button>
       <nav class="nav" id="nav-chinh" aria-label="Chính">
         {links.map((l) => (
           <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
         ))}
-        <a class="btn" href="/lien-he">Liên hệ</a>
+        <a class="btn" href="/lien-he" data-magnet>Liên hệ</a>
       </nav>
     </div>
   </header>
@@ -58,16 +63,64 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <slot />
   </main>
   <Footer />
+  <button class="to-top" type="button" aria-label="Lên đầu trang">
+    <svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
   <script>
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = matchMedia('(pointer: fine)').matches;
+
+    // Reveal on scroll
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }, { rootMargin: '0px 0px -6% 0px' });
-    document.querySelectorAll('.rise').forEach((el) => io.observe(el));
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rise, .pop, .slide-l, .slide-r').forEach((el) => io.observe(el));
 
+    // Count-up numbers: <span data-count="139.8" data-suffix="K" data-dec="1">
+    const fmt = (n: number, dec: number) => n.toLocaleString('vi-VN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    const co = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const el = e.target as HTMLElement;
+        co.unobserve(el);
+        const end = parseFloat(el.dataset.count!);
+        const dec = Number(el.dataset.dec || 0);
+        const pre = el.dataset.prefix || '';
+        const suf = el.dataset.suffix || '';
+        if (reduce) { el.textContent = pre + fmt(end, dec) + suf; continue; }
+        const t0 = performance.now(), dur = 1600;
+        const tick = (t: number) => {
+          const p = Math.min(1, (t - t0) / dur);
+          const v = end * (1 - Math.pow(1 - p, 3));
+          el.textContent = pre + fmt(v, dec) + suf;
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    }, { threshold: .6 });
+    document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => co.observe(el));
+
+    // Scroll: progress bar, bar shadow, back-to-top
+    const bar = document.querySelector('.bar')!;
+    const prog = document.querySelector<HTMLElement>('.progress')!;
+    const top = document.querySelector<HTMLButtonElement>('.to-top')!;
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+      bar.classList.toggle('is-scrolled', scrollY > 24);
+      top.classList.toggle('is-on', scrollY > innerHeight * 0.9);
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    top.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+    // Mobile menu
     const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
     const nav = document.getElementById('nav-chinh');
     const setOpen = (open: boolean) => {
       nav!.classList.toggle('open', open);
+      document.body.classList.toggle('menu-open', open);
       btn!.setAttribute('aria-expanded', String(open));
       btn!.textContent = open ? 'Đóng' : 'Menu';
       document.body.style.overflow = open ? 'hidden' : '';
@@ -75,6 +128,42 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     btn?.addEventListener('click', () => setOpen(!nav!.classList.contains('open')));
     nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav?.classList.contains('open')) setOpen(false); });
+
+    if (fine && !reduce) {
+      // Cursor dot
+      const cur = document.querySelector<HTMLElement>('.cursor')!;
+      let x = 0, y = 0, cx = 0, cy = 0;
+      addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; cur.classList.add('is-on'); }, { passive: true });
+      document.addEventListener('pointerleave', () => cur.classList.remove('is-on'));
+      const loop = () => { cx += (x - cx) * .2; cy += (y - cy) * .2; cur.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); };
+      loop();
+      document.querySelectorAll('a, button, [data-tilt]').forEach((el) => {
+        el.addEventListener('pointerenter', () => cur.classList.add('is-big'));
+        el.addEventListener('pointerleave', () => cur.classList.remove('is-big'));
+      });
+
+      // 3D tilt
+      document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+        const max = Number(el.dataset.tilt || 8);
+        el.addEventListener('pointermove', (e) => {
+          const r = el.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+          el.style.transform = `perspective(900px) rotateX(${-py * max}deg) rotateY(${px * max}deg) translateZ(0)`;
+          el.style.setProperty('--mx', `${(px + .5) * 100}%`);
+          el.style.setProperty('--my', `${(py + .5) * 100}%`);
+        });
+        el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+      });
+
+      // Magnetic buttons
+      document.querySelectorAll<HTMLElement>('[data-magnet]').forEach((el) => {
+        el.addEventListener('pointermove', (e) => {
+          const r = el.getBoundingClientRect();
+          el.style.translate = `${(e.clientX - r.left - r.width / 2) * .25}px ${(e.clientY - r.top - r.height / 2) * .35}px`;
+        });
+        el.addEventListener('pointerleave', () => { el.style.translate = ''; });
+      });
+    }
   </script>
 </body>
 </html>

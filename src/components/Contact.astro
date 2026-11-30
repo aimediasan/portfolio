@@ -6,7 +6,12 @@ const H = heading;
 ---
 <section class={`contact wrap sec ${heading === 'h1' ? 'contact--page' : ''}`} id="lien-he" aria-labelledby="lien-he-tieu-de">
   <div class="contact__box">
+    <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="contact__text">
+      <div class="contact__hi rise">
+        <img src="/anh/quyen-cuoi.webp" alt="" width="660" height="882" loading="lazy" />
+        <span class="contact__wave" aria-hidden="true">👋</span>
+      </div>
       <H id="lien-he-tieu-de" class="rise">Liên hệ với em</H>
       <p class="contact__lead rise" style="--i:1">Anh/chị cần thêm thông tin hoặc muốn hẹn phỏng vấn, cứ để lại lời nhắn. Em sẽ phản hồi sớm nhất.</p>
 
@@ -106,7 +111,14 @@ const H = heading;
 
 <style>
   .contact--page { padding-top: clamp(24px, 4vw, 48px); }
-  .contact__box { background: var(--brand); color: #fff; border-radius: var(--r); padding: clamp(32px, 6vw, 88px); display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(32px, 6vw, 96px); }
+  .contact__box { position: relative; isolation: isolate; overflow: hidden; background: var(--navy); color: #fff; border-radius: calc(var(--r) * 1.4); padding: clamp(32px, 6vw, 88px); display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(32px, 6vw, 96px); }
+  .contact__box > :not(.blobs) { position: relative; z-index: 1; }
+  .contact__box .blobs span { opacity: .4; }
+  .contact__hi { position: relative; width: 88px; height: 88px; margin-bottom: 20px; }
+  .contact__hi img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; border-radius: 50%; box-shadow: 0 0 0 4px var(--orange); }
+  .contact__wave { position: absolute; right: -10px; bottom: -4px; font-size: 32px; transform-origin: 70% 70%; animation: wave 2.4s ease-in-out infinite; }
+  @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-10deg); } }
+  @media (prefers-reduced-motion: reduce) { .contact__wave { animation: none; } }
   .contact h1, .contact h2 { font-size: var(--step-head); color: #fff; }
   .contact__lead { font-size: var(--step-lead); margin-top: 20px; max-width: 44ch; }
   .contact__form { margin-top: 40px; }
@@ -114,8 +126,8 @@ const H = heading;
   .field { display: grid; gap: 8px; }
   .field--full { grid-column: 1 / -1; }
   .field label { font-weight: 600; font-size: 16px; }
-  .field input, .field textarea { width: 100%; border: 0; border-radius: var(--r); background: #fff; color: var(--ink); font: 400 17px/1.5 var(--f); padding: 14px 16px; min-height: 52px; resize: vertical; }
-  .field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .field input, .field textarea { width: 100%; border: 0; border-radius: var(--r-sm); background: #fff; color: var(--ink); font: 400 17px/1.5 var(--f); transition: box-shadow .25s; padding: 14px 16px; min-height: 52px; resize: vertical; }
+  .field input:focus-visible, .field textarea:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--orange); }
   .field textarea::placeholder { color: #667085; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .contact__send { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 20px; }
@@ -131,8 +143,11 @@ const H = heading;
   .contact__list a { text-decoration: none; }
   .contact__list a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .social { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .social a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 18px; border-radius: var(--r); background: rgb(255 255 255 / .08); text-decoration: none; transition: background-color .2s, transform .2s var(--ease); }
-  .social a:hover { background: var(--accent); color: var(--accent-ink); transform: translateX(4px); }
+  .social a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 18px; border-radius: var(--r-sm); background: rgb(255 255 255 / .1); text-decoration: none; transition: background-color .2s, transform .2s var(--ease); }
+  .social a:hover { background: var(--orange); color: var(--ink); transform: translateX(6px) rotate(-1deg); }
+  .social li:nth-child(1) a:hover { background: var(--sky); color: #fff; }
+  .social li:nth-child(2) a:hover { background: var(--teal); color: #fff; }
+  .social li:nth-child(3) a:hover { background: var(--pink); color: #fff; }
   .social__ten { font-weight: 700; }
   .social__tk { font-size: 15px; opacity: .85; overflow-wrap: anywhere; text-align: right; }
   @media (max-width: 900px) {

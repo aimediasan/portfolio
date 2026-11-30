@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 
 export async function getStaticPaths() {
   const all = (await getCollection('du-an')).sort((a, b) => a.data.thu_tu - b.data.thu_tu);
@@ -9,33 +10,51 @@ export async function getStaticPaths() {
 const { d, next } = Astro.props;
 const { Content } = await render(d);
 const anhPhu = d.data.anh_phu ?? [];
-const doc = (src: string) => src.endsWith('-dt.webp');
+const dt = (src: string) => src.endsWith('-dt.webp');
+
+const mau: Record<string, [string, string]> = {
+  'san-crm': ['#13294b', '#ffc93c'],
+  'san-care-academy-web': ['#0b7d72', '#ffc93c'],
+  'san-me-va-be': ['#3b63dd', '#ffc93c'],
+  'sanpro-vn': ['#c81e2c', '#ffc93c'],
+  'fanpage-san': ['#e8541f', '#fff1e8'],
+  'video-youtube-tiktok': ['#6b4ae6', '#ffc93c'],
+  'cong-cu-ai': ['#0b1a33', '#0b7d72'],
+  'cua-hang-tien-suy': ['#1f2937', '#ffc93c'],
+};
+const [nen, nhan] = mau[d.id] ?? ['#13294b', '#ff6b35'];
+const url = d.data.lien_ket?.[0]?.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') ?? '';
 ---
-<Base title={`${d.data.ten} | Phan Nguyễn Quốc Quyền`} description={d.data.mo_ta} image={d.data.anh}>
-  <article>
-    <header class="wrap head">
-      <div>
+<Base title={`${d.data.ten} | Phan Nguyễn Quốc Quyền`} description={d.data.mo_ta} image={d.data.anh} dark>
+  <article style={`--p:${nen}; --p2:${nhan}`}>
+    <header class="head">
+      <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="dots" aria-hidden="true"></div>
+      <div class="wrap head__in">
+        <a class="back" href="/du-an"><Icon name="arrow" size={18} /> Tất cả dự án</a>
         <h1 class="rise">{d.data.ten}</h1>
         <p class="lead rise" style="--i:1">{d.data.mo_ta}</p>
-        {d.data.trang_thai && <p class="status rise" style="--i:2">{d.data.trang_thai}</p>}
+        <ul class="tags rise" style="--i:2">
+          <li>{d.data.vai_tro}</li>
+          <li>{d.data.nam}</li>
+          <li>{d.data.don_vi}</li>
+        </ul>
+        {d.data.trang_thai && <p class="status rise" style="--i:3">{d.data.trang_thai}</p>}
       </div>
-      <dl class="meta rise" style="--i:2">
-        <div><dt>Vai trò</dt><dd>{d.data.vai_tro}</dd></div>
-        <div><dt>Thời gian</dt><dd>{d.data.nam}</dd></div>
-        <div><dt>Đơn vị</dt><dd>{d.data.don_vi}</dd></div>
-        <div><dt>Lĩnh vực</dt><dd>{d.data.linh_vuc.join(', ')}</dd></div>
-      </dl>
     </header>
 
-    <figure class="wrap main-shot rise">
-      <div class="shot"><img src={d.data.anh} alt={d.data.anh_alt} width="1600" height="1000" /></div>
+    <figure class="wrap main-shot pop">
+      <div class="frame" data-tilt="4">
+        <div class="frame__bar"><i></i><i></i><i></i>{url && <span>{url}</span>}</div>
+        <img src={d.data.anh} alt={d.data.anh_alt} width="1600" height="1000" />
+      </div>
     </figure>
 
     {d.data.so_lieu && (
       <section class="wrap nums" aria-label="Số liệu">
         <ul>
           {d.data.so_lieu.map((s, i) => (
-            <li class="rise" style={`--i:${i}`}><span class="nums__so">{s.so}</span><span>{s.nhan}</span></li>
+            <li class="pop" style={`--i:${i}`} data-tilt="10"><span class="nums__so">{s.so}</span><span>{s.nhan}</span></li>
           ))}
         </ul>
       </section>
@@ -43,27 +62,36 @@ const doc = (src: string) => src.endsWith('-dt.webp');
 
     <div class="wrap body">
       <div class="prose rise"><Content /></div>
-      {d.data.lien_ket && (
-        <aside class="links rise" style="--i:1" aria-labelledby="lk">
-          <h2 id="lk">Xem trực tiếp</h2>
-          <ul>
-            {d.data.lien_ket.map((l) => (
-              <li><a href={l.url} target="_blank" rel="noopener">{l.ten}<span class="sr-only"> (mở tab mới)</span>
-                <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a></li>
-            ))}
-          </ul>
-        </aside>
-      )}
+      <aside class="side rise" style="--i:1">
+        <h2>Thông tin</h2>
+        <dl>
+          <div><dt>Vai trò</dt><dd>{d.data.vai_tro}</dd></div>
+          <div><dt>Thời gian</dt><dd>{d.data.nam}</dd></div>
+          <div><dt>Lĩnh vực</dt><dd>{d.data.linh_vuc.join(', ')}</dd></div>
+        </dl>
+        {d.data.lien_ket && (
+          <>
+            <h2>Xem trực tiếp</h2>
+            <ul>
+              {d.data.lien_ket.map((l) => (
+                <li><a href={l.url} target="_blank" rel="noopener">{l.ten}<span class="sr-only"> (mở tab mới)</span><Icon name="external" size={18} /></a></li>
+              ))}
+            </ul>
+          </>
+        )}
+      </aside>
     </div>
 
     {anhPhu.length > 0 && (
       <section class="wrap gallery" aria-labelledby="hinh-anh">
-        <h2 id="hinh-anh" class="rise">Hình ảnh</h2>
+        <h2 id="hinh-anh" class="rise">Hình ảnh<span class="kicker-dot" aria-hidden="true"></span></h2>
         <div class="gallery__grid">
           {anhPhu.map((a, i) => (
-            <figure class={`shot rise ${doc(a.src) ? 'shot--phone' : ''}`} style={`--i:${i % 2}`}>
-              <img src={a.src} alt={a.alt} loading="lazy" width={doc(a.src) ? 390 : 1200} height={doc(a.src) ? 844 : 700} />
+            <figure class={`g rise ${dt(a.src) ? 'g--phone' : ''}`} style={`--i:${i % 2}`}>
+              <div class={dt(a.src) ? 'phone' : 'frame'} data-tilt="6">
+                {!dt(a.src) && <div class="frame__bar"><i></i><i></i><i></i></div>}
+                <img src={a.src} alt={a.alt} loading="lazy" width={dt(a.src) ? 390 : 1200} height={dt(a.src) ? 844 : 700} />
+              </div>
               {a.chu_thich && <figcaption>{a.chu_thich}</figcaption>}
             </figure>
           ))}
@@ -72,52 +100,75 @@ const doc = (src: string) => src.endsWith('-dt.webp');
     )}
 
     <nav class="wrap next-wrap" aria-label="Dự án tiếp theo">
-      <a class="next" href={`/du-an/${next.id}`}>
+      <a class="next" href={`/du-an/${next.id}`} data-tilt="4">
         <span class="next__label">Dự án tiếp theo</span>
         <span class="next__name">{next.data.ten}</span>
-        <svg width="40" height="40" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="next__go"><Icon name="arrow" size={30} /></span>
       </a>
-      <a class="all" href="/du-an">Xem tất cả dự án</a>
     </nav>
   </article>
 </Base>
 
 <style>
-  .head { padding-top: clamp(32px, 6vw, 80px); display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px clamp(32px, 6vw, 96px); align-items: end; }
-  h1 { font-size: clamp(2.125rem, 1.2rem + 5vw, 6rem); letter-spacing: -0.05em; }
-  .lead { font-size: var(--step-lead); margin-top: 24px; max-width: 44ch; }
-  .status { margin-top: 16px; display: inline-block; background: var(--ink); color: #fff; padding: 6px 12px; border-radius: 4px; font-weight: 600; font-size: 15px; }
-  .meta { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; background: var(--surface); padding: clamp(20px, 2.4vw, 32px); border-radius: var(--r); }
-  .meta dt { font-size: var(--step-small); color: var(--muted); }
-  .meta dd { margin: 0; font-weight: 600; }
-  .main-shot { margin-top: clamp(40px, 5vw, 72px); margin-bottom: 0; }
-  .nums ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
-  .nums li { background: var(--brand); color: #fff; padding: clamp(20px, 2.4vw, 32px); border-radius: var(--r); display: grid; gap: 6px; }
-  .nums__so { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
-  .body { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(32px, 6vw, 96px); padding-top: clamp(56px, 7vw, 112px); align-items: start; }
-  .prose :global(p:last-child em), .prose :global(p:last-child) { color: var(--muted); }
-  .links { background: var(--surface); padding: clamp(20px, 2.4vw, 32px); border-radius: var(--r); position: sticky; top: 96px; }
-  .links h2 { font-size: var(--step-h3); letter-spacing: -0.02em; margin-bottom: 16px; }
-  .links ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-  .links a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; font-weight: 600; text-decoration: none; color: var(--ink); transition: color .2s; }
-  .links a:hover { color: var(--accent-text); }
-  .links svg { flex: none; color: var(--accent-text); }
+  .head { position: relative; isolation: isolate; overflow: hidden; background: var(--p); color: #fff; margin-top: -76px; padding: calc(76px + clamp(32px, 6vw, 80px)) 0 clamp(140px, 16vw, 240px); }
+  .head .blobs span { opacity: .35; }
+  .head__in { position: relative; z-index: 1; }
+  .back { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; text-decoration: none; padding: 8px 16px; border-radius: 999px; background: rgb(255 255 255 / .14); transition: background-color .2s, transform .3s var(--spring); }
+  .back svg { transform: rotate(180deg); }
+  .back:hover { background: rgb(255 255 255 / .26); transform: translateX(-4px); }
+  h1 { font-size: clamp(2.5rem, 1.4rem + 5vw, 6rem); letter-spacing: -0.05em; font-weight: 900; margin-top: 28px; max-width: 16ch; }
+  .lead { font-size: var(--step-lead); margin-top: 20px; max-width: 48ch; color: rgb(255 255 255 / .9); }
+  .tags { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .tags li { padding: 8px 16px; border-radius: 999px; background: rgb(255 255 255 / .14); font-weight: 600; font-size: 15px; }
+  .tags li:first-child { background: var(--p2); color: var(--ink); }
+  .status { margin-top: 16px; display: inline-block; background: var(--yellow); color: var(--ink); padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 15px; }
+
+  .main-shot { margin: calc(clamp(110px, 13vw, 200px) * -1) auto 0; position: relative; z-index: 2; }
+  .main-shot .frame { box-shadow: 0 50px 90px -40px rgb(15 27 45 / .6); }
+
+  .nums ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .nums li { padding: clamp(20px, 2.4vw, 32px); border-radius: var(--r); display: grid; gap: 6px; background: var(--p); color: #fff; }
+  .nums li:nth-child(2) { background: var(--orange); color: var(--ink); }
+  .nums li:nth-child(3) { background: var(--teal); }
+  .nums li:nth-child(4) { background: var(--yellow); color: var(--ink); }
+  .nums__so { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem); font-weight: 900; letter-spacing: -0.05em; line-height: 1; }
+  .nums li span:last-child { font-weight: 600; }
+
+  .body { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(32px, 6vw, 96px); padding-top: clamp(56px, 7vw, 104px); align-items: start; }
+  .prose :global(h2) { display: inline-block; background: linear-gradient(transparent 60%, var(--yellow) 60%); }
+  .side { position: sticky; top: 96px; padding: clamp(22px, 2.6vw, 32px); border-radius: var(--r); background: var(--surface); display: grid; gap: 14px; }
+  .side h2 { font-size: 18px; letter-spacing: -0.01em; color: var(--accent-text); }
+  .side h2:not(:first-child) { margin-top: 12px; }
+  .side dl { margin: 0; display: grid; gap: 12px; }
+  .side dt { font-size: var(--step-small); color: var(--muted); }
+  .side dd { margin: 0; font-weight: 600; }
+  .side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .side a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--r-sm); background: #fff; font-weight: 700; text-decoration: none; transition: background-color .25s, color .25s, transform .3s var(--spring); }
+  .side a:hover { background: var(--p); color: #fff; transform: translateX(4px); }
+
   .gallery { padding-top: clamp(72px, 8vw, 128px); }
   .gallery h2 { font-size: var(--step-head); margin-bottom: clamp(32px, 4vw, 56px); }
-  .gallery__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; align-items: start; }
-  .shot--phone { display: flex; flex-direction: column; align-items: center; }
-  .shot--phone img { max-width: 300px; }
-  .next-wrap { padding-top: clamp(72px, 8vw, 128px); display: grid; gap: 20px; justify-items: start; }
-  .next { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; align-items: center; padding: clamp(28px, 4vw, 56px); background: var(--ink); color: #fff; border-radius: var(--r); text-decoration: none; }
-  .next__label { color: #ffb08f; font-weight: 600; }
-  .next__name { grid-column: 1; font-size: clamp(1.625rem, 1rem + 3vw, 4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
-  .next svg { grid-column: 2; grid-row: 1 / span 2; transition: transform .25s var(--ease); }
-  .next:hover svg { transform: translateX(8px); }
-  .all { color: var(--accent-text); font-weight: 700; text-underline-offset: 4px; }
+  .gallery__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+  .g { margin: 0; }
+  .g figcaption { margin-top: 14px; font-weight: 600; color: var(--muted); }
+  .g--phone { display: flex; flex-direction: column; align-items: center; }
+  .phone { width: min(100%, 300px); padding: 12px; border-radius: 40px; background: var(--ink); box-shadow: 0 40px 70px -35px rgb(15 27 45 / .7); }
+  .phone img { border-radius: 30px; }
+
+  .next-wrap { padding-top: clamp(72px, 8vw, 128px); }
+  .next { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; align-items: center; padding: clamp(28px, 4vw, 56px); border-radius: calc(var(--r) * 1.4); background: var(--orange); color: var(--ink); text-decoration: none; }
+  .next::before { content: ''; position: absolute; inset: 0; background: var(--navy); transform: translateX(-101%); transition: transform .6s var(--ease); }
+  .next:hover::before { transform: none; }
+  .next > * { position: relative; }
+  .next:hover { color: #fff; }
+  .next__label { font-weight: 700; }
+  .next__name { grid-column: 1; font-size: clamp(1.625rem, 1rem + 3vw, 4rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; }
+  .next__go { grid-column: 2; grid-row: 1 / span 2; width: 72px; height: 72px; border-radius: 50%; background: var(--ink); color: var(--orange); display: grid; place-items: center; transition: transform .5s var(--spring); }
+  .next:hover .next__go { transform: rotate(-30deg) scale(1.1); background: var(--orange); color: var(--ink); }
+
   @media (max-width: 900px) {
-    .head, .body { grid-template-columns: 1fr; }
-    .links { position: static; }
+    .body { grid-template-columns: 1fr; }
+    .side { position: static; }
     .gallery__grid { grid-template-columns: 1fr; }
   }
-  @media (max-width: 480px) { .meta { grid-template-columns: 1fr; } }
 </style>
