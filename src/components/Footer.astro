@@ -1,14 +1,19 @@
 ---
 import { lienHe } from '../data/lien-he';
+import { type Lang, ui, routes } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'vi' } = Astro.props;
+const t = ui[lang];
+const r = routes[lang];
 const nam = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="wrap">
     <div class="footer__top">
-      <p class="footer__cta">Sẵn sàng cho cơ hội mới.</p>
+      <p class="footer__cta">{t.footCta}</p>
       <div>
-        <h2>Liên hệ</h2>
+        <h2>{t.footContact}</h2>
         <ul>
           <li><a href={`mailto:${lienHe.email}`}>{lienHe.email}</a></li>
           <li><a href={`tel:${lienHe.dienThoaiQuocTe}`}>{lienHe.dienThoai}</a></li>
@@ -17,20 +22,20 @@ const nam = new Date().getFullYear();
           ))}
         </ul>
       </div>
-      <nav aria-label="Chân trang">
-        <h2>Trang</h2>
+      <nav aria-label={t.footNav}>
+        <h2>{t.footPages}</h2>
         <ul>
-          <li><a href="/">Trang chủ</a></li>
-          <li><a href="/du-an">Dự án</a></li>
-          <li><a href="/gioi-thieu">Kinh nghiệm</a></li>
-          <li><a href="/lien-he">Liên hệ</a></li>
+          <li><a href={r.home}>{t.footHome}</a></li>
+          <li><a href={r.projects}>{t.navProjects}</a></li>
+          <li><a href={r.experience}>{t.navExperience}</a></li>
+          <li><a href={r.contact}>{t.navContact}</a></li>
         </ul>
       </nav>
     </div>
-    <p class="footer__name" aria-hidden="true">Quốc Quyền<span>.</span></p>
+    <p class="footer__name" aria-hidden="true">{lang === "en" ? "Quoc Quyen" : "Quốc Quyền"}<span>.</span></p>
     <div class="footer__legal">
-      <span>© {nam} Phan Nguyễn Quốc Quyền</span>
-      <span>Ảnh chụp sản phẩm thuộc các dự án em tham gia tại SAN</span>
+      <span>© {nam} {lang === "en" ? "Phan Nguyen Quoc Quyen" : "Phan Nguyễn Quốc Quyền"}</span>
+      <span>{t.footNote}</span>
     </div>
   </div>
 </footer>

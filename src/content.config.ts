@@ -21,4 +21,5 @@ const duAn = defineCollection({
     anh_phu: z.array(anh).optional(),
   }),
 });
-export const collections = { 'du-an': duAn };
+const duAnEn = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/du-an-en' }), schema: duAn.schema });
+export const collections = { 'du-an': duAn, 'du-an-en': duAnEn };

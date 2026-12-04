@@ -237,3 +237,20 @@ p { margin: 0; }
 .odo__reel span { display: block; height: 1.08em; line-height: 1.08; }
 .wm { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
 .wm__w { display: inline-block; }
+
+/* Language switch VI | EN */
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: rgb(127 127 127 / .16); text-decoration: none; font-size: 13px; font-weight: 800; letter-spacing: .02em; }
+.lang-switch span { padding: 5px 9px; border-radius: 999px; opacity: .7; transition: background-color .25s, color .25s, opacity .25s; }
+.lang-switch span.is-on { background: var(--orange); color: var(--ink); opacity: 1; }
+.lang-switch:hover span:not(.is-on) { opacity: 1; }
+@media (max-width: 860px) {
+  .nav a.lang-switch { display: inline-flex; }
+  .nav.open a.lang-switch { display: inline-flex; margin-top: 16px; font-size: 16px; letter-spacing: .02em; }
+}
+
+/* Narrow phones: keep the bar on one line (contact stays in the menu and page footer) */
+.wordmark { white-space: nowrap; }
+@media (max-width: 480px) {
+  .nav:not(.open) .btn { display: none; }
+  .bar__in { gap: 12px; }
+}

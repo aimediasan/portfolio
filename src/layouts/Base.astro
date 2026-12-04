@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
+import { type Lang, ui, routes, otherLangPath } from '../i18n';
 
 interface Props {
   title: string;
@@ -8,23 +9,25 @@ interface Props {
   image?: string;
   /** Page starts with a dark hero: the bar is transparent with white text until scrolled. */
   dark?: boolean;
+  lang?: Lang;
 }
-const {
-  title,
-  description = 'Phan Nguyễn Quốc Quyền, Marketing & AI Engineer ở TP. Hồ Chí Minh: quản trị fanpage, quay dựng video, xây website, CRM và công cụ AI.',
-  image = '/anh/chan-dung.webp',
-  dark = false,
-} = Astro.props;
+const { title, image = '/anh/chan-dung.webp', dark = false, lang = 'vi' } = Astro.props;
+const t = ui[lang];
+const r = routes[lang];
+const description = Astro.props.description ?? t.description;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
-  { href: '/#gioi-thieu', label: 'Giới thiệu' },
-  { href: '/du-an', label: 'Dự án' },
-  { href: '/gioi-thieu', label: 'Kinh nghiệm' },
+  { href: r.about, label: t.navAbout },
+  { href: r.projects, label: t.navProjects },
+  { href: r.experience, label: t.navExperience },
 ];
+const other = otherLangPath(Astro.url.pathname);
+const altVi = lang === 'vi' ? Astro.url.pathname : other.href;
+const altEn = lang === 'en' ? Astro.url.pathname : other.href;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang="vi">
+<html lang={lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -35,7 +38,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:description" content={description} />
   <meta property="og:image" content={new URL(image, Astro.site)} />
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:locale" content={t.ogLocale} />
+  <link rel="alternate" hreflang="vi" href={new URL(altVi, Astro.site)} />
+  <link rel="alternate" hreflang="en" href={new URL(altEn, Astro.site)} />
   <meta name="theme-color" content="#13294b" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,26 +49,29 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <script is:inline>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <a class="skip" href="#noi-dung">Bỏ qua, đến nội dung</a>
+  <a class="skip" href="#noi-dung">{t.skip}</a>
   <div class="progress" aria-hidden="true"></div>
   <div class="cursor" aria-hidden="true"></div>
   <header class={`bar ${dark ? 'bar--dark' : ''}`}>
     <div class="wrap bar__in">
-      <a class="wordmark" href="/"><span class="wordmark__dot" aria-hidden="true">QQ</span>Quốc Quyền</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-chinh">Menu</button>
-      <nav class="nav" id="nav-chinh" aria-label="Chính">
+      <a class="wordmark" href={r.home} aria-label={t.homeLabel}><span class="wordmark__dot" aria-hidden="true">QQ</span>{lang === "en" ? "Quoc Quyen" : "Quốc Quyền"}</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-chinh" data-open={t.close} data-closed={t.menu}>{t.menu}</button>
+      <nav class="nav" id="nav-chinh" aria-label={t.navLabel}>
         {links.map((l) => (
           <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
         ))}
-        <a class="btn" href="/lien-he" data-magnet>Liên hệ</a>
+        <a class="lang-switch" href={other.href} hreflang={other.lang} aria-label={t.switchLabel}>
+          <span class={lang === 'vi' ? 'is-on' : ''}>VI</span><span class={lang === 'en' ? 'is-on' : ''}>EN</span>
+        </a>
+        <a class="btn" href={r.contact} data-magnet>{t.navContact}</a>
       </nav>
     </div>
   </header>
   <main id="noi-dung">
     <slot />
   </main>
-  <Footer />
-  <button class="to-top" type="button" aria-label="Lên đầu trang">
+  <Footer lang={lang} />
+  <button class="to-top" type="button" aria-label={t.toTop}>
     <svg class="to-top__ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" /></svg>
     <svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
@@ -79,7 +87,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     document.querySelectorAll('.rise, .pop, .slide-l, .slide-r').forEach((el) => io.observe(el));
 
     // Count-up numbers: <span data-count="139.8" data-suffix="K" data-dec="1">
-    const fmt = (n: number, dec: number) => n.toLocaleString('vi-VN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    const numLocale = document.documentElement.lang === 'en' ? 'en-US' : 'vi-VN';
+    const fmt = (n: number, dec: number) => n.toLocaleString(numLocale, { minimumFractionDigits: dec, maximumFractionDigits: dec });
     const co = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
@@ -124,7 +133,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       nav!.classList.toggle('open', open);
       document.body.classList.toggle('menu-open', open);
       btn!.setAttribute('aria-expanded', String(open));
-      btn!.textContent = open ? 'Đóng' : 'Menu';
+      btn!.textContent = (open ? btn!.dataset.open : btn!.dataset.closed) ?? '';
       document.body.style.overflow = open ? 'hidden' : '';
     };
     btn?.addEventListener('click', () => setOpen(!nav!.classList.contains('open')));

@@ -1,7 +1,9 @@
 ---
 import { lienHe } from '../data/lien-he';
-interface Props { heading?: 'h1' | 'h2' }
-const { heading = 'h2' } = Astro.props;
+import { type Lang, ui } from '../i18n';
+interface Props { heading?: 'h1' | 'h2'; lang?: Lang }
+const { heading = 'h2', lang = 'vi' } = Astro.props;
+const t = ui[lang];
 const H = heading;
 ---
 <section class={`contact wrap sec ${heading === 'h1' ? 'contact--page' : ''}`} id="lien-he" aria-labelledby="lien-he-tieu-de">
@@ -12,28 +14,28 @@ const H = heading;
         <img src="/anh/quyen-cuoi.webp" alt="" width="660" height="882" loading="lazy" />
         <span class="contact__wave" aria-hidden="true">👋</span>
       </div>
-      <H id="lien-he-tieu-de" class="rise">Liên hệ với em</H>
-      <p class="contact__lead rise" style="--i:1">Anh/chị cần thêm thông tin hoặc muốn hẹn phỏng vấn, cứ để lại lời nhắn. Em sẽ phản hồi sớm nhất.</p>
+      <H id="lien-he-tieu-de" class="rise">{t.cTitle}</H>
+      <p class="contact__lead rise" style="--i:1">{t.cLead}</p>
 
-      <form class="contact__form rise" style="--i:2" novalidate>
+      <form class="contact__form rise" style="--i:2" novalidate data-sending={t.cSending} data-send={t.cSend} data-missing={t.cMissing} data-ok={t.cOk} data-fail={t.cFail} data-subject={t.cSubject}>
         <div class="contact__grid">
           <div class="field">
-            <label for="lh-ten">Họ và tên</label>
+            <label for="lh-ten">{t.cName}</label>
             <input id="lh-ten" name="name" type="text" autocomplete="name" required />
           </div>
           <div class="field">
-            <label for="lh-email">Email hoặc số điện thoại</label>
+            <label for="lh-email">{t.cReach}</label>
             <input id="lh-email" name="contact" type="text" autocomplete="email" required />
           </div>
           <div class="field field--full">
-            <label for="lh-nhan">Lời nhắn</label>
-            <textarea id="lh-nhan" name="message" rows="4" required placeholder="Ví dụ: Bên mình đang tuyển vị trí Marketing, muốn hẹn em phỏng vấn"></textarea>
+            <label for="lh-nhan">{t.cMsg}</label>
+            <textarea id="lh-nhan" name="message" rows="4" required placeholder={t.cPlaceholder}></textarea>
           </div>
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
         </div>
         <div class="contact__send">
           <button class="btn" type="submit">
-            <span class="btn__label">Gửi lời nhắn</span>
+            <span class="btn__label">{t.cSend}</span>
             <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <p class="contact__status" role="status" aria-live="polite"></p>
@@ -44,15 +46,15 @@ const H = heading;
     <div class="contact__side rise" style="--i:2">
       <dl class="contact__list">
         <div><dt>Email</dt><dd><a href={`mailto:${lienHe.email}`}>{lienHe.email}</a></dd></div>
-        <div><dt>Điện thoại</dt><dd><a href={`tel:${lienHe.dienThoaiQuocTe}`}>{lienHe.dienThoai}</a></dd></div>
-        <div><dt>Nơi ở</dt><dd>TP. Hồ Chí Minh</dd></div>
+        <div><dt>{t.cPhone}</dt><dd><a href={`tel:${lienHe.dienThoaiQuocTe}`}>{lienHe.dienThoai}</a></dd></div>
+        <div><dt>{t.cWhere}</dt><dd>{t.cCity}</dd></div>
       </dl>
-      <ul class="social" aria-label="Mạng xã hội">
+      <ul class="social" aria-label={t.cSocial}>
         {lienHe.mangXaHoi.map((m) => (
           <li><a href={m.url} target="_blank" rel="noopener me">
             <span class="social__ten">{m.ten}</span>
             <span class="social__tk">{m.tai_khoan}</span>
-            <span class="sr-only">(mở tab mới)</span>
+            <span class="sr-only">{t.newTab}</span>
           </a></li>
         ))}
       </ul>
@@ -89,13 +91,13 @@ const H = heading;
       if ((data._honey || '').trim()) return;
       const missing = [...f.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')].find((el) => !el.value.trim());
       if (missing) {
-        status.textContent = 'Anh/chị điền giúp em đủ họ tên, cách liên hệ và lời nhắn nhé.';
+        status.textContent = f.dataset.missing!;
         status.dataset.kind = 'loi';
         missing.focus();
         return;
       }
       btn.disabled = true;
-      label.textContent = 'Đang gửi...';
+      label.textContent = f.dataset.sending!;
       status.textContent = '';
       try {
         const res = await fetch(lienHe.formEndpoint, {
@@ -105,7 +107,7 @@ const H = heading;
             'Họ và tên': data.name.trim(),
             'Liên hệ': data.contact.trim(),
             'Lời nhắn': data.message.trim(),
-            _subject: `Portfolio 2o.id.vn: lời nhắn từ ${data.name.trim()}`,
+            _subject: `${f.dataset.subject} ${data.name.trim()}`,
             _template: 'table',
             _captcha: 'false',
           }),
@@ -113,15 +115,15 @@ const H = heading;
         const out = await res.json().catch(() => ({}));
         if (!res.ok || String(out.success) === 'false') throw new Error(out.message || 'Gửi không thành công');
         f.reset();
-        status.textContent = 'Đã gửi. Cảm ơn anh/chị, em sẽ phản hồi sớm!';
+        status.textContent = f.dataset.ok!;
         status.dataset.kind = 'ok';
         confetti(btn);
       } catch {
-        status.innerHTML = `Chưa gửi được. Anh/chị thử lại hoặc email trực tiếp cho em: <a href="mailto:${lienHe.email}">${lienHe.email}</a>`;
+        status.innerHTML = `${f.dataset.fail} <a href="mailto:${lienHe.email}">${lienHe.email}</a>`;
         status.dataset.kind = 'loi';
       } finally {
         btn.disabled = false;
-        label.textContent = 'Gửi lời nhắn';
+        label.textContent = f.dataset.send!;
       }
     });
   });

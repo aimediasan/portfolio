@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import ChiTietDuAn from '../../../components/trang/ChiTietDuAn.astro';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('du-an-en')).sort((a, b) => a.data.thu_tu - b.data.thu_tu);
+  return all.map((d, i) => ({ params: { slug: d.id }, props: { d, next: all[(i + 1) % all.length] } }));
+}
+const { d, next } = Astro.props;
+---
+<ChiTietDuAn d={d} next={next} lang="en" />
